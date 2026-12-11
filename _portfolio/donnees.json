@@ -7,7 +7,7 @@
   "artistes": [
     {
       "slug": "ina-forsman", "nom": "Ina Forsman", "dossier": "Ina Forsman (il lui faut sa propre compile avec un design personalisé en adequation avec les photos)",
-      "theme": "ina", "titre_serie": "Noir, blanc, noir", "contexte_fichier": "noir-et-blanc",
+      "theme": "ina", "titre_serie": "Le noir, le blanc, le noir", "contexte_fichier": "noir-et-blanc",
       "accroche": "Une voix, deux ronds de lumière, et pas une seule couleur.",
       "presentation": "Pas une couleur. Une voix venue de Finlande, une robe qui accroche chaque éclat, deux ronds de lumière qui crèvent le noir. Le temps d’une soirée, tout se joue entre l’ombre de la scène et le blanc du papier. Des cheveux qui fouettent l’air, un rire qui part sans prévenir. Puis le noir reprend ses droits.",
       "contexte": { "evenement": "", "lieu": "", "date": "" },
@@ -60,7 +60,7 @@
     },
     {
       "slug": "julien-dore", "nom": "Julien Doré", "dossier": "Julien Doré",
-      "theme": "julien", "titre_serie": "Costume blanc, piano jaune", "contexte_fichier": "foire-en-scene-2026",
+      "theme": "julien", "titre_serie": "Du costume blanc au piano", "contexte_fichier": "foire-en-scene-2026",
       "accroche": "Le blanc qui brûle, le jaune qui chante.",
       "presentation": "Un costume blanc taillé pour attraper la lumière, et il l’attrape toute. Face à la foule, d’abord. Puis le piano jaune, et la voix qui change de poids. À la fin, une serviette autour du cou : la preuve qu’il n’a rien gardé pour lui.",
       "contexte": { "evenement": "Foire en Scène", "lieu": "Châlons-en-Champagne", "date": "2026" },
@@ -134,7 +134,7 @@
         { "type": "asymetrique", "photo": "GAB02131", "cote": "gauche", "texte": "Il traverse la scène en souriant, comme on rentre chez soi. Le premier tableau est posé.", "accent": "#33c2c4" },
         { "type": "duo", "photos": ["GAB02177", "GAB02150"], "accent": "#33c2c4" },
         { "type": "monumental", "chapitre": "Entracte", "photo": "GAB02287", "accent": "#f2946f" },
-        { "type": "carton", "chapitre": "Le costume brodé", "kicker": "Acte II", "sous_titre": "Jaune, brodé de fleurs. Et le ciel qui crache des étincelles.", "fond": "#1a1406", "halo": "#e5b651", "accent": "#f0bf3a" },
+        { "type": "carton", "chapitre": "Le costume brodé", "kicker": "Acte II", "sous_titre": "Le jaune brodé de fleurs. Et le ciel en étincelles.", "fond": "#1a1406", "halo": "#e5b651", "accent": "#f0bf3a" },
         { "type": "duo", "photos": ["GAB02330", "GAB02346"], "accent": "#f0bf3a" },
         { "type": "carton", "chapitre": "Le costume pailleté", "kicker": "Acte III", "sous_titre": "Bleu nuit, paupières closes. Plus rien n’existe autour.", "fond": "#080b1d", "halo": "#93a8ff", "accent": "#93a8ff" },
         { "type": "final", "photo": "GAB02365", "accent": "#93a8ff" }
@@ -155,7 +155,7 @@
       "theme": "anna", "titre_serie": "Autour de la scène", "contexte_fichier": "wavre-2026",
       "accroche": "Tout ce qu’on ne montre jamais d’un concert.",
       "presentation": "Wavre, Place aux Artistes, 21 août 2026. Le seul vrai reportage du portfolio : la scène, oui, mais surtout tout ce qu’on ne montre jamais. Les coulisses en noir et blanc, une accolade, la rue et ses roses rouges. Et cette photo de groupe, à la fin, où tout le monde a enfin le droit de souffler.",
-      "contexte": { "evenement": "Place aux Artistes", "lieu": "Wavre", "date": "21 août 2026", "date_iso": "2026-08-21" },
+      "contexte": { "evenement": "Place aux Artistes", "lieu": "Wavre", "date": "21 août 2026", "date_iso": "2026-08-21", "ville": "Wavre", "pays": "BE" },
       "seo": { "title": "Anna Winkin à Wavre : reportage photo | Gabin Spieser", "description": "14 photographies d’Anna Winkin à Wavre, Place aux Artistes, le 21 août 2026 : la scène, les coulisses et la rue, en reportage par Gabin Spieser." },
       "liens": [
         { "type": "site", "url": "https://www.annawinkin.com/", "source": "ancien lien du site, vérifié" },
@@ -240,7 +240,7 @@
       "theme": "electro", "titre_serie": "L’orchestre et la nuit", "contexte_fichier": "reims-arena-2026",
       "accroche": "Un orchestre entier contre la nuit.",
       "presentation": "Reims Arena, 12 avril 2026. Des archets, des voix, des lasers qui découpent la nuit : un orchestre entier qui fait vibrer une arène comme un club. On part de la scène entière, on s’approche des chanteurs jusqu’à sentir leur souffle, puis on finit avec ceux qui tiennent tout : les musiciens.",
-      "contexte": { "evenement": "Electro Symphony", "lieu": "Reims Arena", "date": "12 avril 2026", "date_iso": "2026-04-12" },
+      "contexte": { "evenement": "Electro Symphony", "lieu": "Reims Arena", "date": "12 avril 2026", "date_iso": "2026-04-12", "ville": "Reims", "pays": "FR" },
       "seo": { "title": "Electro Symphony à Reims Arena : la série photo | Gabin Spieser", "description": "9 photographies d’Electro Symphony à Reims Arena, le 12 avril 2026 : l’orchestre, les voix et les musiciens, par Gabin Spieser." },
       "liens": [
         { "type": "site", "url": "https://electrosymphony.eu/", "source": "ancien lien du site ; le site refuse les vérifications automatiques (403)" }

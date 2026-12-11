@@ -9,9 +9,15 @@ ErrorDocument 404 /404.html
  RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
  # Données et outils du portfolio : jamais servis en ligne.
  RewriteRule ^_portfolio(?:/|$) - [F,L]
+ # Fichiers de travail, sauvegardes, journaux, cartes de sources et archives : refusés partout, même copiés par erreur (11/12/2026).
+ # (règle de réécriture et pas « Require » : elle marche avec les droits .htaccess déjà utilisés ici)
+ RewriteRule \.(?:ps1|psm1|psd1|bak|old|orig|tmp|swp|log|sql|env|ini|cfg|map|md|csv|sh|bat|cmd|py|lock|zip|7z|rar|tar|gz)$ - [F,L,NC]
  # « Portfolio » est devenu « Séries » (25/11/2026) : les anciennes adresses mènent aux nouvelles.
  RewriteRule ^portfolio\.html$ /series/ [R=301,L]
  RewriteRule ^portfolio/(.*)$ /series/$1 [R=301,L]
+ # Merci et Vos mots réunis dans « Soutiens » (09/12/2026) : les anciennes adresses mènent à la nouvelle page
+ RewriteRule ^merci\.html$ /soutiens.html [R=301,L]
+ RewriteRule ^avis\.html$ /soutiens.html#vos-avis [R=301,L,NE]
  # Explicit index request: one hop to the HTTPS canonical root.
  RewriteCond %{HTTP_HOST} ^(?:www\.)?gabin\-spieser\.com$ [NC]
  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
@@ -22,6 +28,9 @@ ErrorDocument 404 /404.html
  RewriteCond %{HTTPS} !=on
  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
  RewriteRule ^ https://gabin-spieser.com%{REQUEST_URI} [R=301,L,NE]
+ # Anciennes images de partage (aperçus des réseaux sociaux), retirées le 11/12/2026 car en double : vers l'image identique qui reste.
+ RewriteRule ^assets/seo/portfolio-1200x630\.jpg$ /assets/seo/series-1200x630.jpg [R=301,L]
+ RewriteRule ^assets/seo/conventions-1200x630\.jpg$ /assets/seo/convention-game-in-reims-2026-1200x630.jpg [R=301,L]
  # Photos de l'ancien portfolio reprises à l'identique dans le nouveau (24/11/2026) : redirection permanente vers le nouveau fichier.
  # Les autres anciennes photos ont été retirées du site : leur adresse répond « introuvable » (404), ce qui est normal.
  RewriteRule ^assets/photos/(?:gabin-spieser-live-01|stomy-bugsy-concert-gabin-spieser-live-01)-small\.webp$ /assets/portfolio/stomy-bugsy/stomy-bugsy-concert-05-640.webp [R=301,L,NE]
@@ -51,6 +60,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 <IfModule mod_mime.c>
  AddType font/woff2 .woff2
+ AddType application/manifest+json .webmanifest
   AddType application/pdf .pdf
   AddType application/vnd.openxmlformats-officedocument.wordprocessingml.document .docx
 </IfModule>
@@ -59,10 +69,12 @@ ErrorDocument 404 /404.html
  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
  Header always set X-Content-Type-Options "nosniff"
  Header always set Referrer-Policy "strict-origin-when-cross-origin"
- Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+ # Fonctions du navigateur que le site n'utilise pas : coupées pour la page et tout ce qu'elle charge (élargi le 11/12/2026)
+ Header always set Permissions-Policy "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
+ Header always set X-Permitted-Cross-Domain-Policies "none"
  Header always set X-Frame-Options "SAMEORIGIN"
  Header always set Cross-Origin-Opener-Policy "same-origin"
- Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+ Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src 'none'; media-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
  <FilesMatch "\.(html|xml|txt)$">
   Header set Cache-Control "no-cache"
  </FilesMatch>

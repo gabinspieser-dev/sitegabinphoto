@@ -23,12 +23,8 @@ function Add-Photo($slug, $dossier, $ctx, $id, $n) {
 }
 foreach ($a in $data.artistes) {
   $n = 0
-  if ($a.scenes) {
-    # Séries construites en scènes : l'ordre de lecture suit les scènes (une scène « texte » n'affiche pas de photo)
-    foreach ($sc in $a.scenes) { foreach ($id in @(@($sc.photo) + @($sc.photos) | Where-Object { $_ })) { $n++; Add-Photo $a.slug $a.dossier $a.contexte_fichier $id $n } }
-  } else {
-    foreach ($c in $a.chapitres) { foreach ($p in $c.plans) { foreach ($id in $p.photos) { $n++; Add-Photo $a.slug $a.dossier $a.contexte_fichier $id $n } } }
-  }
+  # L'ordre de lecture suit les scènes (une scène « texte » n'affiche pas de photo)
+  foreach ($sc in $a.scenes) { foreach ($id in @(@($sc.photo) + @($sc.photos) | Where-Object { $_ })) { $n++; Add-Photo $a.slug $a.dossier $a.contexte_fichier $id $n } }
 }
 foreach ($a in $data.instantanes.artistes) { $n = 0; foreach ($id in $a.ordre) { $n++; Add-Photo $a.slug $a.dossier $a.contexte_fichier $id $n } }
 $n = 0; foreach ($prop in $data.public.photos.PSObject.Properties) { $n++; Add-Photo $data.public.slug $data.public.dossier $data.public.contexte_fichier $prop.Name $n }

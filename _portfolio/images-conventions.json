@@ -1,0 +1,1413 @@
+{
+    "game-in-reims-2026/SCENE/GIR-23":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  1,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-01",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600,
+                                                           2400
+                                                       ],
+                                            "w":  4096,
+                                            "h":  2926,
+                                            "source":  "SCENE/GIR-23",
+                                            "couleurs":  {
+                                                             "gauche":  "#776d6e",
+                                                             "droite":  "#555353",
+                                                             "haut":  "#7a91a5",
+                                                             "bas":  "#4d392d",
+                                                             "moyenne":  "#685b55",
+                                                             "dominante":  "#704226",
+                                                             "part_vive":  0.034,
+                                                             "luminosite":  0.365
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-28":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  2,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-02",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600
+                                                       ],
+                                            "w":  2257,
+                                            "h":  3159,
+                                            "source":  "SCENE/GIR-28",
+                                            "couleurs":  {
+                                                             "gauche":  "#230814",
+                                                             "droite":  "#204160",
+                                                             "haut":  "#8c89d0",
+                                                             "bas":  "#102336",
+                                                             "moyenne":  "#453a4b",
+                                                             "dominante":  "#79c1e5",
+                                                             "part_vive":  0.098,
+                                                             "luminosite":  0.24
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-29":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  3,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-03",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600
+                                                       ],
+                                            "w":  3012,
+                                            "h":  4216,
+                                            "source":  "SCENE/GIR-29",
+                                            "couleurs":  {
+                                                             "gauche":  "#030405",
+                                                             "droite":  "#040406",
+                                                             "haut":  "#030406",
+                                                             "bas":  "#0c0b0d",
+                                                             "moyenne":  "#212829",
+                                                             "dominante":  "#04834b",
+                                                             "part_vive":  0.01,
+                                                             "luminosite":  0.15
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-31":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  4,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-04",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600
+                                                       ],
+                                            "w":  2102,
+                                            "h":  2803,
+                                            "source":  "SCENE/GIR-31",
+                                            "couleurs":  {
+                                                             "gauche":  "#29261b",
+                                                             "droite":  "#3a392f",
+                                                             "haut":  "#d29936",
+                                                             "bas":  "#4a4d47",
+                                                             "moyenne":  "#514c3c",
+                                                             "dominante":  "#dba033",
+                                                             "part_vive":  0.087,
+                                                             "luminosite":  0.299
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-34":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  5,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-05",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600
+                                                       ],
+                                            "w":  2531,
+                                            "h":  3544,
+                                            "source":  "SCENE/GIR-34",
+                                            "couleurs":  {
+                                                             "gauche":  "#312c2a",
+                                                             "droite":  "#6c624e",
+                                                             "haut":  "#5d5f58",
+                                                             "bas":  "#2c323c",
+                                                             "moyenne":  "#46392e",
+                                                             "dominante":  "#9a6921",
+                                                             "part_vive":  0.076,
+                                                             "luminosite":  0.23
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-35":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  6,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-06",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600,
+                                                           2400
+                                                       ],
+                                            "w":  3424,
+                                            "h":  1926,
+                                            "source":  "SCENE/GIR-35",
+                                            "couleurs":  {
+                                                             "gauche":  "#69624e",
+                                                             "droite":  "#4f5557",
+                                                             "haut":  "#96978c",
+                                                             "bas":  "#425e7b",
+                                                             "moyenne":  "#515352",
+                                                             "dominante":  "#b89a43",
+                                                             "part_vive":  0.047,
+                                                             "luminosite":  0.324
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-2":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  7,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-07",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600
+                                                      ],
+                                           "w":  3250,
+                                           "h":  4062,
+                                           "source":  "SCENE/GIR-2",
+                                           "couleurs":  {
+                                                            "gauche":  "#19121b",
+                                                            "droite":  "#120e14",
+                                                            "haut":  "#0a090c",
+                                                            "bas":  "#35283b",
+                                                            "moyenne":  "#342739",
+                                                            "dominante":  "#a68dcd",
+                                                            "part_vive":  0.022,
+                                                            "luminosite":  0.17
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-16":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  8,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-08",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600
+                                                       ],
+                                            "w":  3187,
+                                            "h":  5666,
+                                            "source":  "SCENE/GIR-16",
+                                            "couleurs":  {
+                                                             "gauche":  "#180e0c",
+                                                             "droite":  "#080c0b",
+                                                             "haut":  "#050a09",
+                                                             "bas":  "#181f1f",
+                                                             "moyenne":  "#1b1614",
+                                                             "dominante":  "#7e221b",
+                                                             "part_vive":  0.029,
+                                                             "luminosite":  0.091
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GIR-3":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  9,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-09",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600
+                                                      ],
+                                           "w":  3088,
+                                           "h":  4323,
+                                           "source":  "SCENE/GIR-3",
+                                           "couleurs":  {
+                                                            "gauche":  "#15131a",
+                                                            "droite":  "#2c2f45",
+                                                            "haut":  "#473f58",
+                                                            "bas":  "#321b2a",
+                                                            "moyenne":  "#3a283c",
+                                                            "dominante":  "#8f2445",
+                                                            "part_vive":  0.037,
+                                                            "luminosite":  0.178
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-4":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  10,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-10",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600
+                                                      ],
+                                           "w":  1739,
+                                           "h":  2435,
+                                           "source":  "SCENE/GIR-4",
+                                           "couleurs":  {
+                                                            "gauche":  "#2d2415",
+                                                            "droite":  "#0e0f11",
+                                                            "haut":  "#111113",
+                                                            "bas":  "#32313a",
+                                                            "moyenne":  "#322c2e",
+                                                            "dominante":  "#64481c",
+                                                            "part_vive":  0.014,
+                                                            "luminosite":  0.179
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-5":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  11,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-11",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600,
+                                                          2400
+                                                      ],
+                                           "w":  3624,
+                                           "h":  2038,
+                                           "source":  "SCENE/GIR-5",
+                                           "couleurs":  {
+                                                            "gauche":  "#23181c",
+                                                            "droite":  "#09070b",
+                                                            "haut":  "#342f3c",
+                                                            "bas":  "#2f222d",
+                                                            "moyenne":  "#251b22",
+                                                            "dominante":  "#844249",
+                                                            "part_vive":  0.003,
+                                                            "luminosite":  0.115
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-6":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  12,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-12",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600,
+                                                          2400
+                                                      ],
+                                           "w":  5872,
+                                           "h":  3303,
+                                           "source":  "SCENE/GIR-6",
+                                           "couleurs":  {
+                                                            "gauche":  "#5c474b",
+                                                            "droite":  "#61304b",
+                                                            "haut":  "#3c2a27",
+                                                            "bas":  "#2e252c",
+                                                            "moyenne":  "#44333c",
+                                                            "dominante":  "#8e406c",
+                                                            "part_vive":  0.009,
+                                                            "luminosite":  0.216
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-7":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  13,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-13",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600,
+                                                          2400
+                                                      ],
+                                           "w":  5810,
+                                           "h":  3268,
+                                           "source":  "SCENE/GIR-7",
+                                           "couleurs":  {
+                                                            "gauche":  "#76639a",
+                                                            "droite":  "#231b1e",
+                                                            "haut":  "#352c39",
+                                                            "bas":  "#6b586d",
+                                                            "moyenne":  "#473745",
+                                                            "dominante":  "#8f76c8",
+                                                            "part_vive":  0.025,
+                                                            "luminosite":  0.232
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-8":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  14,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-14",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600,
+                                                          2400
+                                                      ],
+                                           "w":  5600,
+                                           "h":  3150,
+                                           "source":  "SCENE/GIR-8",
+                                           "couleurs":  {
+                                                            "gauche":  "#7a4144",
+                                                            "droite":  "#3e252a",
+                                                            "haut":  "#0d0b11",
+                                                            "bas":  "#533c4d",
+                                                            "moyenne":  "#493042",
+                                                            "dominante":  "#943753",
+                                                            "part_vive":  0.016,
+                                                            "luminosite":  0.214
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GIR-9":  {
+                                           "slug":  "game-in-reims-2026",
+                                           "cle":  "scenes",
+                                           "n":  15,
+                                           "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-15",
+                                           "widths":  [
+                                                          640,
+                                                          1024,
+                                                          1600,
+                                                          2400
+                                                      ],
+                                           "w":  5074,
+                                           "h":  2854,
+                                           "source":  "SCENE/GIR-9",
+                                           "couleurs":  {
+                                                            "gauche":  "#714e5a",
+                                                            "droite":  "#5b4453",
+                                                            "haut":  "#714b56",
+                                                            "bas":  "#4b364d",
+                                                            "moyenne":  "#604157",
+                                                            "dominante":  "#8d70bf",
+                                                            "part_vive":  0.03,
+                                                            "luminosite":  0.286
+                                                        }
+                                       },
+    "game-in-reims-2026/SCENE/GAB04307":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  16,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-16",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600,
+                                                             2400
+                                                         ],
+                                              "w":  6000,
+                                              "h":  3375,
+                                              "source":  "SCENE/GAB04307",
+                                              "couleurs":  {
+                                                               "gauche":  "#2d2b3d",
+                                                               "droite":  "#221b24",
+                                                               "haut":  "#25272b",
+                                                               "bas":  "#4d4151",
+                                                               "moyenne":  "#4b3940",
+                                                               "dominante":  "#9b2d37",
+                                                               "part_vive":  0.019,
+                                                               "luminosite":  0.241
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/GIR-13":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "scenes",
+                                            "n":  17,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-17",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1407
+                                                       ],
+                                            "w":  1407,
+                                            "h":  1877,
+                                            "source":  "SCENE/GIR-13",
+                                            "couleurs":  {
+                                                             "gauche":  "#11131b",
+                                                             "droite":  "#272333",
+                                                             "haut":  "#637ea1",
+                                                             "bas":  "#392238",
+                                                             "moyenne":  "#423944",
+                                                             "dominante":  "#6e9fe6",
+                                                             "part_vive":  0.036,
+                                                             "luminosite":  0.233
+                                                         }
+                                        },
+    "game-in-reims-2026/SCENE/GAB04664":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  18,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-18",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600,
+                                                             2400
+                                                         ],
+                                              "w":  4247,
+                                              "h":  3398,
+                                              "source":  "SCENE/GAB04664",
+                                              "couleurs":  {
+                                                               "gauche":  "#181c20",
+                                                               "droite":  "#06090e",
+                                                               "haut":  "#101b23",
+                                                               "bas":  "#070a0f",
+                                                               "moyenne":  "#19171a",
+                                                               "dominante":  "#835242",
+                                                               "part_vive":  0.006,
+                                                               "luminosite":  0.092
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/GAB04676":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  19,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-19",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2338,
+                                              "h":  1871,
+                                              "source":  "SCENE/GAB04676",
+                                              "couleurs":  {
+                                                               "gauche":  "#252426",
+                                                               "droite":  "#110e0f",
+                                                               "haut":  "#dddee4",
+                                                               "bas":  "#090809",
+                                                               "moyenne":  "#2a2122",
+                                                               "dominante":  "#f8f8fe",
+                                                               "part_vive":  0.042,
+                                                               "luminosite":  0.136
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/GAB04677":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  20,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-20",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2054,
+                                              "h":  1467,
+                                              "source":  "SCENE/GAB04677",
+                                              "couleurs":  {
+                                                               "gauche":  "#000000",
+                                                               "droite":  "#000000",
+                                                               "haut":  "#000000",
+                                                               "bas":  "#0b0b0b",
+                                                               "moyenne":  "#131313",
+                                                               "dominante":  null,
+                                                               "part_vive":  0,
+                                                               "luminosite":  0.075
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/GAB04687":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  21,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-21",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600,
+                                                             2400
+                                                         ],
+                                              "w":  3367,
+                                              "h":  2405,
+                                              "source":  "SCENE/GAB04687",
+                                              "couleurs":  {
+                                                               "gauche":  "#a39ca9",
+                                                               "droite":  "#151110",
+                                                               "haut":  "#62555c",
+                                                               "bas":  "#261b1a",
+                                                               "moyenne":  "#494042",
+                                                               "dominante":  "#dfe9fa",
+                                                               "part_vive":  0.063,
+                                                               "luminosite":  0.26
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/GAB04688":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  22,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-22",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  1902,
+                                              "h":  2377,
+                                              "source":  "SCENE/GAB04688",
+                                              "couleurs":  {
+                                                               "gauche":  "#1d1e20",
+                                                               "droite":  "#100c0f",
+                                                               "haut":  "#070a0f",
+                                                               "bas":  "#0e1015",
+                                                               "moyenne":  "#151418",
+                                                               "dominante":  "#ac6c4a",
+                                                               "part_vive":  0.016,
+                                                               "luminosite":  0.081
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/GAB04696":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "scenes",
+                                              "n":  23,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-23",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600,
+                                                             2400
+                                                         ],
+                                              "w":  3826,
+                                              "h":  2551,
+                                              "source":  "SCENE/GAB04696",
+                                              "couleurs":  {
+                                                               "gauche":  "#12110f",
+                                                               "droite":  "#262524",
+                                                               "haut":  "#ad639b",
+                                                               "bas":  "#1a1918",
+                                                               "moyenne":  "#322529",
+                                                               "dominante":  "#f53bd8",
+                                                               "part_vive":  0.015,
+                                                               "luminosite":  0.157
+                                                           }
+                                          },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-14":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  24,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-24",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600
+                                                                 ],
+                                                      "w":  2747,
+                                                      "h":  3846,
+                                                      "source":  "SCENE/STARRYSKY/GIR-14",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#0f090a",
+                                                                       "droite":  "#262027",
+                                                                       "haut":  "#3d3942",
+                                                                       "bas":  "#211c15",
+                                                                       "moyenne":  "#3c312f",
+                                                                       "dominante":  "#c9a18d",
+                                                                       "part_vive":  0.029,
+                                                                       "luminosite":  0.2
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-22":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  25,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-25",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600
+                                                                 ],
+                                                      "w":  2742,
+                                                      "h":  3839,
+                                                      "source":  "SCENE/STARRYSKY/GIR-22",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#190e0b",
+                                                                       "droite":  "#231228",
+                                                                       "haut":  "#1d1414",
+                                                                       "bas":  "#3b1b28",
+                                                                       "moyenne":  "#3f252a",
+                                                                       "dominante":  "#82543b",
+                                                                       "part_vive":  0.038,
+                                                                       "luminosite":  0.169
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-39":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  26,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-26",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600,
+                                                                     2400
+                                                                 ],
+                                                      "w":  4417,
+                                                      "h":  3155,
+                                                      "source":  "SCENE/STARRYSKY/GIR-39",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#070607",
+                                                                       "droite":  "#0c0b0b",
+                                                                       "haut":  "#060506",
+                                                                       "bas":  "#161011",
+                                                                       "moyenne":  "#1d191a",
+                                                                       "dominante":  "#3c201f",
+                                                                       "part_vive":  0,
+                                                                       "luminosite":  0.1
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-85":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  27,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-27",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600
+                                                                 ],
+                                                      "w":  3656,
+                                                      "h":  5119,
+                                                      "source":  "SCENE/STARRYSKY/GIR-85",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#030101",
+                                                                       "droite":  "#0e0b09",
+                                                                       "haut":  "#060403",
+                                                                       "bas":  "#140807",
+                                                                       "moyenne":  "#1d110e",
+                                                                       "dominante":  "#945d4a",
+                                                                       "part_vive":  0.015,
+                                                                       "luminosite":  0.076
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-53":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  28,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-28",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600
+                                                                 ],
+                                                      "w":  2799,
+                                                      "h":  3918,
+                                                      "source":  "SCENE/STARRYSKY/GIR-53",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#060b1c",
+                                                                       "droite":  "#332c37",
+                                                                       "haut":  "#044486",
+                                                                       "bas":  "#070709",
+                                                                       "moyenne":  "#242b45",
+                                                                       "dominante":  "#093271",
+                                                                       "part_vive":  0.085,
+                                                                       "luminosite":  0.172
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-54":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  29,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-29",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600
+                                                                 ],
+                                                      "w":  2160,
+                                                      "h":  3024,
+                                                      "source":  "SCENE/STARRYSKY/GIR-54",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#2d2225",
+                                                                       "droite":  "#110d0e",
+                                                                       "haut":  "#bfb5b7",
+                                                                       "bas":  "#18100d",
+                                                                       "moyenne":  "#4b3c3f",
+                                                                       "dominante":  "#75232a",
+                                                                       "part_vive":  0.009,
+                                                                       "luminosite":  0.249
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-59":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  30,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-30",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600
+                                                                 ],
+                                                      "w":  3282,
+                                                      "h":  4595,
+                                                      "source":  "SCENE/STARRYSKY/GIR-59",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#03030a",
+                                                                       "droite":  "#030305",
+                                                                       "haut":  "#000000",
+                                                                       "bas":  "#0b0c1d",
+                                                                       "moyenne":  "#151117",
+                                                                       "dominante":  "#191e44",
+                                                                       "part_vive":  0.004,
+                                                                       "luminosite":  0.072
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-60":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  31,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-31",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600,
+                                                                     2400
+                                                                 ],
+                                                      "w":  4948,
+                                                      "h":  3534,
+                                                      "source":  "SCENE/STARRYSKY/GIR-60",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#050203",
+                                                                       "droite":  "#050304",
+                                                                       "haut":  "#070505",
+                                                                       "bas":  "#1c1211",
+                                                                       "moyenne":  "#1d1110",
+                                                                       "dominante":  "#a7604c",
+                                                                       "part_vive":  0.008,
+                                                                       "luminosite":  0.078
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-69":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  32,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-32",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600,
+                                                                     2400
+                                                                 ],
+                                                      "w":  3781,
+                                                      "h":  2701,
+                                                      "source":  "SCENE/STARRYSKY/GIR-69",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#000000",
+                                                                       "droite":  "#000000",
+                                                                       "haut":  "#010103",
+                                                                       "bas":  "#040404",
+                                                                       "moyenne":  "#0c0b0f",
+                                                                       "dominante":  "#1e2841",
+                                                                       "part_vive":  0,
+                                                                       "luminosite":  0.046
+                                                                   }
+                                                  },
+    "game-in-reims-2026/SCENE/STARRYSKY/GIR-17":  {
+                                                      "slug":  "game-in-reims-2026",
+                                                      "cle":  "scenes",
+                                                      "n":  33,
+                                                      "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-scenes-33",
+                                                      "widths":  [
+                                                                     640,
+                                                                     1024,
+                                                                     1600,
+                                                                     2400
+                                                                 ],
+                                                      "w":  3624,
+                                                      "h":  2589,
+                                                      "source":  "SCENE/STARRYSKY/GIR-17",
+                                                      "couleurs":  {
+                                                                       "gauche":  "#2f2329",
+                                                                       "droite":  "#1f2e4f",
+                                                                       "haut":  "#2d323f",
+                                                                       "bas":  "#302e45",
+                                                                       "moyenne":  "#383a4e",
+                                                                       "dominante":  "#6d83a4",
+                                                                       "part_vive":  0.034,
+                                                                       "luminosite":  0.232
+                                                                   }
+                                                  },
+    "game-in-reims-2026/COSPLAYS/GAB03389":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  1,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-01",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  3288,
+                                                 "h":  4604,
+                                                 "source":  "COSPLAYS/GAB03389",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#181621",
+                                                                  "droite":  "#181622",
+                                                                  "haut":  "#1c1928",
+                                                                  "bas":  "#1f1923",
+                                                                  "moyenne":  "#483948",
+                                                                  "dominante":  "#c9b5e8",
+                                                                  "part_vive":  0.049,
+                                                                  "luminosite":  0.241
+                                                              }
+                                             },
+    "game-in-reims-2026/COSPLAYS/GAB03396":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  2,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-02",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  2095,
+                                                 "h":  3376,
+                                                 "source":  "COSPLAYS/GAB03396",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#443b57",
+                                                                  "droite":  "#4c4566",
+                                                                  "haut":  "#4a4c83",
+                                                                  "bas":  "#745c68",
+                                                                  "moyenne":  "#443a52",
+                                                                  "dominante":  "#3f4682",
+                                                                  "part_vive":  0.028,
+                                                                  "luminosite":  0.242
+                                                              }
+                                             },
+    "game-in-reims-2026/COSPLAYS/GIR-30":  {
+                                               "slug":  "game-in-reims-2026",
+                                               "cle":  "cosplays",
+                                               "n":  3,
+                                               "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-03",
+                                               "widths":  [
+                                                              640,
+                                                              1024,
+                                                              1600
+                                                          ],
+                                               "w":  3354,
+                                               "h":  4695,
+                                               "source":  "COSPLAYS/GIR-30",
+                                               "couleurs":  {
+                                                                "gauche":  "#382f19",
+                                                                "droite":  "#312712",
+                                                                "haut":  "#0a0c07",
+                                                                "bas":  "#3c3e31",
+                                                                "moyenne":  "#4e4631",
+                                                                "dominante":  "#684f12",
+                                                                "part_vive":  0.043,
+                                                                "luminosite":  0.275
+                                                            }
+                                           },
+    "game-in-reims-2026/COSPLAYS/GIR-14":  {
+                                               "slug":  "game-in-reims-2026",
+                                               "cle":  "cosplays",
+                                               "n":  4,
+                                               "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-04",
+                                               "widths":  [
+                                                              640,
+                                                              1024,
+                                                              1600
+                                                          ],
+                                               "w":  3357,
+                                               "h":  4476,
+                                               "source":  "COSPLAYS/GIR-14",
+                                               "couleurs":  {
+                                                                "gauche":  "#ac9d9d",
+                                                                "droite":  "#897a80",
+                                                                "haut":  "#ada1af",
+                                                                "bas":  "#a69091",
+                                                                "moyenne":  "#988588",
+                                                                "dominante":  "#9c654e",
+                                                                "part_vive":  0.035,
+                                                                "luminosite":  0.539
+                                                            }
+                                           },
+    "game-in-reims-2026/COSPLAYS/GAB04310":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  5,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-05",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  3626,
+                                                 "h":  4532,
+                                                 "source":  "COSPLAYS/GAB04310",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#96868e",
+                                                                  "droite":  "#5a4f55",
+                                                                  "haut":  "#928896",
+                                                                  "bas":  "#897980",
+                                                                  "moyenne":  "#8f7c81",
+                                                                  "dominante":  "#a56a62",
+                                                                  "part_vive":  0.024,
+                                                                  "luminosite":  0.504
+                                                              }
+                                             },
+    "game-in-reims-2026/COSPLAYS/GAB04331":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  6,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-06",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  2313,
+                                                 "h":  2891,
+                                                 "source":  "COSPLAYS/GAB04331",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#625751",
+                                                                  "droite":  "#510f27",
+                                                                  "haut":  "#64564a",
+                                                                  "bas":  "#1f1d1f",
+                                                                  "moyenne":  "#665651",
+                                                                  "dominante":  "#cfa758",
+                                                                  "part_vive":  0.013,
+                                                                  "luminosite":  0.349
+                                                              }
+                                             },
+    "game-in-reims-2026/COSPLAYS/GIR-15":  {
+                                               "slug":  "game-in-reims-2026",
+                                               "cle":  "cosplays",
+                                               "n":  7,
+                                               "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-07",
+                                               "widths":  [
+                                                              640,
+                                                              1024,
+                                                              1600
+                                                          ],
+                                               "w":  2531,
+                                               "h":  3544,
+                                               "source":  "COSPLAYS/GIR-15",
+                                               "couleurs":  {
+                                                                "gauche":  "#8a8b74",
+                                                                "droite":  "#8f9382",
+                                                                "haut":  "#88938d",
+                                                                "bas":  "#36372c",
+                                                                "moyenne":  "#62665d",
+                                                                "dominante":  "#a0492e",
+                                                                "part_vive":  0,
+                                                                "luminosite":  0.395
+                                                            }
+                                           },
+    "game-in-reims-2026/COSPLAYS/GAB04700":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  8,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-08",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  2446,
+                                                 "h":  3058,
+                                                 "source":  "COSPLAYS/GAB04700",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#03120c",
+                                                                  "droite":  "#11272a",
+                                                                  "haut":  "#0a1d1d",
+                                                                  "bas":  "#3f3436",
+                                                                  "moyenne":  "#3f353d",
+                                                                  "dominante":  "#b35f8d",
+                                                                  "part_vive":  0.04,
+                                                                  "luminosite":  0.217
+                                                              }
+                                             },
+    "game-in-reims-2026/COSPLAYS/GAB04704":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  9,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-09",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  3716,
+                                                 "h":  4645,
+                                                 "source":  "COSPLAYS/GAB04704",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#9fa69b",
+                                                                  "droite":  "#8a958b",
+                                                                  "haut":  "#9ca79e",
+                                                                  "bas":  "#555d53",
+                                                                  "moyenne":  "#939386",
+                                                                  "dominante":  "#e4b9a0",
+                                                                  "part_vive":  0.053,
+                                                                  "luminosite":  0.574
+                                                              }
+                                             },
+    "game-in-reims-2026/COSPLAYS/GAB04709":  {
+                                                 "slug":  "game-in-reims-2026",
+                                                 "cle":  "cosplays",
+                                                 "n":  10,
+                                                 "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-cosplays-10",
+                                                 "widths":  [
+                                                                640,
+                                                                1024,
+                                                                1600
+                                                            ],
+                                                 "w":  2913,
+                                                 "h":  3884,
+                                                 "source":  "COSPLAYS/GAB04709",
+                                                 "couleurs":  {
+                                                                  "gauche":  "#8e8186",
+                                                                  "droite":  "#a7979b",
+                                                                  "haut":  "#a19399",
+                                                                  "bas":  "#6d6266",
+                                                                  "moyenne":  "#817478",
+                                                                  "dominante":  "#d78c80",
+                                                                  "part_vive":  0.002,
+                                                                  "luminosite":  0.467
+                                                              }
+                                             },
+    "game-in-reims-2026/STAND/GIR-24":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "stand",
+                                            "n":  1,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-stand-01",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600
+                                                       ],
+                                            "w":  3827,
+                                            "h":  5358,
+                                            "source":  "STAND/GIR-24",
+                                            "couleurs":  {
+                                                             "gauche":  "#55442e",
+                                                             "droite":  "#52413a",
+                                                             "haut":  "#1b201f",
+                                                             "bas":  "#303530",
+                                                             "moyenne":  "#4e4333",
+                                                             "dominante":  "#8c391b",
+                                                             "part_vive":  0.038,
+                                                             "luminosite":  0.266
+                                                         }
+                                        },
+    "game-in-reims-2026/STAND/GIR-32":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "stand",
+                                            "n":  2,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-stand-02",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600,
+                                                           2400
+                                                       ],
+                                            "w":  5039,
+                                            "h":  3779,
+                                            "source":  "STAND/GIR-32",
+                                            "couleurs":  {
+                                                             "gauche":  "#3f323c",
+                                                             "droite":  "#485267",
+                                                             "haut":  "#908a73",
+                                                             "bas":  "#40323e",
+                                                             "moyenne":  "#594c4b",
+                                                             "dominante":  "#83c6ed",
+                                                             "part_vive":  0.068,
+                                                             "luminosite":  0.309
+                                                         }
+                                        },
+    "game-in-reims-2026/STAND/GIR-33":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "stand",
+                                            "n":  3,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-stand-03",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600,
+                                                           2400
+                                                       ],
+                                            "w":  5558,
+                                            "h":  3126,
+                                            "source":  "STAND/GIR-33",
+                                            "couleurs":  {
+                                                             "gauche":  "#736d8b",
+                                                             "droite":  "#2d2541",
+                                                             "haut":  "#5d597c",
+                                                             "bas":  "#625a78",
+                                                             "moyenne":  "#4f4c6d",
+                                                             "dominante":  "#2c4c87",
+                                                             "part_vive":  0.059,
+                                                             "luminosite":  0.309
+                                                         }
+                                        },
+    "game-in-reims-2026/STAND/GAB04338":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "stand",
+                                              "n":  4,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-stand-04",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600,
+                                                             2400
+                                                         ],
+                                              "w":  4809,
+                                              "h":  2705,
+                                              "source":  "STAND/GAB04338",
+                                              "couleurs":  {
+                                                               "gauche":  "#1a1d1c",
+                                                               "droite":  "#111614",
+                                                               "haut":  "#142024",
+                                                               "bas":  "#12191b",
+                                                               "moyenne":  "#353317",
+                                                               "dominante":  "#8e6f04",
+                                                               "part_vive":  0.098,
+                                                               "luminosite":  0.195
+                                                           }
+                                          },
+    "game-in-reims-2026/STAND/GIR-12":  {
+                                            "slug":  "game-in-reims-2026",
+                                            "cle":  "stand",
+                                            "n":  5,
+                                            "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-stand-05",
+                                            "widths":  [
+                                                           640,
+                                                           1024,
+                                                           1600,
+                                                           2400
+                                                       ],
+                                            "w":  4832,
+                                            "h":  2718,
+                                            "source":  "STAND/GIR-12",
+                                            "couleurs":  {
+                                                             "gauche":  "#32242d",
+                                                             "droite":  "#1f1923",
+                                                             "haut":  "#232649",
+                                                             "bas":  "#211a29",
+                                                             "moyenne":  "#483626",
+                                                             "dominante":  "#b37d08",
+                                                             "part_vive":  0.163,
+                                                             "luminosite":  0.222
+                                                         }
+                                        },
+    "game-in-reims-2026/INVITES/GAB03384":  {
+                                                "slug":  "game-in-reims-2026",
+                                                "cle":  "invite",
+                                                "n":  1,
+                                                "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-01",
+                                                "widths":  [
+                                                               640,
+                                                               1024,
+                                                               1600
+                                                           ],
+                                                "w":  3847,
+                                                "h":  4730,
+                                                "source":  "INVITES/GAB03384",
+                                                "couleurs":  {
+                                                                 "gauche":  "#22242c",
+                                                                 "droite":  "#312f37",
+                                                                 "haut":  "#121215",
+                                                                 "bas":  "#9e7a78",
+                                                                 "moyenne":  "#352f35",
+                                                                 "dominante":  "#a16350",
+                                                                 "part_vive":  0.018,
+                                                                 "luminosite":  0.19
+                                                             }
+                                            },
+    "game-in-reims-2026/INVITES/GAB03387":  {
+                                                "slug":  "game-in-reims-2026",
+                                                "cle":  "invite",
+                                                "n":  2,
+                                                "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-02",
+                                                "widths":  [
+                                                               640,
+                                                               1024,
+                                                               1600
+                                                           ],
+                                                "w":  3611,
+                                                "h":  4513,
+                                                "source":  "INVITES/GAB03387",
+                                                "couleurs":  {
+                                                                 "gauche":  "#211614",
+                                                                 "droite":  "#212028",
+                                                                 "haut":  "#5f1b3a",
+                                                                 "bas":  "#6f616c",
+                                                                 "moyenne":  "#4f444e",
+                                                                 "dominante":  "#7f0b2c",
+                                                                 "part_vive":  0.012,
+                                                                 "luminosite":  0.279
+                                                             }
+                                            },
+    "game-in-reims-2026/INVITES/GIR-20":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  3,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-03",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  3000,
+                                              "h":  4200,
+                                              "source":  "INVITES/GIR-20",
+                                              "couleurs":  {
+                                                               "gauche":  "#181828",
+                                                               "droite":  "#181827",
+                                                               "haut":  "#181827",
+                                                               "bas":  "#3b2d3b",
+                                                               "moyenne":  "#2a2432",
+                                                               "dominante":  "#8c5d3f",
+                                                               "part_vive":  0.013,
+                                                               "luminosite":  0.151
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-21":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  4,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-04",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2923,
+                                              "h":  4092,
+                                              "source":  "INVITES/GIR-21",
+                                              "couleurs":  {
+                                                               "gauche":  "#371a21",
+                                                               "droite":  "#120f11",
+                                                               "haut":  "#793b41",
+                                                               "bas":  "#131011",
+                                                               "moyenne":  "#3c2022",
+                                                               "dominante":  "#c0093f",
+                                                               "part_vive":  0.07,
+                                                               "luminosite":  0.148
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-22":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  5,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-05",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  3438,
+                                              "h":  4814,
+                                              "source":  "INVITES/GIR-22",
+                                              "couleurs":  {
+                                                               "gauche":  "#27252d",
+                                                               "droite":  "#181e22",
+                                                               "haut":  "#471e33",
+                                                               "bas":  "#3f4042",
+                                                               "moyenne":  "#2b2b2e",
+                                                               "dominante":  "#982954",
+                                                               "part_vive":  0.007,
+                                                               "luminosite":  0.17
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-25":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  6,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-06",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2708,
+                                              "h":  3791,
+                                              "source":  "INVITES/GIR-25",
+                                              "couleurs":  {
+                                                               "gauche":  "#0e0e10",
+                                                               "droite":  "#131016",
+                                                               "haut":  "#50314d",
+                                                               "bas":  "#3f261f",
+                                                               "moyenne":  "#5f2e1b",
+                                                               "dominante":  "#ae4713",
+                                                               "part_vive":  0.234,
+                                                               "luminosite":  0.216
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-26":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  7,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-07",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  3201,
+                                              "h":  4482,
+                                              "source":  "INVITES/GIR-26",
+                                              "couleurs":  {
+                                                               "gauche":  "#090a0a",
+                                                               "droite":  "#2d282d",
+                                                               "haut":  "#422b3d",
+                                                               "bas":  "#43435d",
+                                                               "moyenne":  "#3d4c5b",
+                                                               "dominante":  "#02b4d2",
+                                                               "part_vive":  0.109,
+                                                               "luminosite":  0.291
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-27":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  8,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-08",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2317,
+                                              "h":  3244,
+                                              "source":  "INVITES/GIR-27",
+                                              "couleurs":  {
+                                                               "gauche":  "#08080a",
+                                                               "droite":  "#280a16",
+                                                               "haut":  "#330c1b",
+                                                               "bas":  "#2a201e",
+                                                               "moyenne":  "#1f1517",
+                                                               "dominante":  "#b2013c",
+                                                               "part_vive":  0.025,
+                                                               "luminosite":  0.092
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-10":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  9,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-09",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2199,
+                                              "h":  2749,
+                                              "source":  "INVITES/GIR-10",
+                                              "couleurs":  {
+                                                               "gauche":  "#3c282a",
+                                                               "droite":  "#1b454e",
+                                                               "haut":  "#503135",
+                                                               "bas":  "#0d2930",
+                                                               "moyenne":  "#3c3b40",
+                                                               "dominante":  "#18b4c4",
+                                                               "part_vive":  0.092,
+                                                               "luminosite":  0.234
+                                                           }
+                                          },
+    "game-in-reims-2026/INVITES/GIR-11":  {
+                                              "slug":  "game-in-reims-2026",
+                                              "cle":  "invite",
+                                              "n":  10,
+                                              "base":  "assets/portfolio/conventions/game-in-reims-2026/game-in-reims-2026-invite-10",
+                                              "widths":  [
+                                                             640,
+                                                             1024,
+                                                             1600
+                                                         ],
+                                              "w":  2327,
+                                              "h":  2909,
+                                              "source":  "INVITES/GIR-11",
+                                              "couleurs":  {
+                                                               "gauche":  "#552c3c",
+                                                               "droite":  "#56334a",
+                                                               "haut":  "#401521",
+                                                               "bas":  "#382b33",
+                                                               "moyenne":  "#384145",
+                                                               "dominante":  "#1db9c6",
+                                                               "part_vive":  0.118,
+                                                               "luminosite":  0.25
+                                                           }
+                                          }
+}

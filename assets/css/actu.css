@@ -1,0 +1,96 @@
+/* =========================================================
+   Accueil : « L'actu », la dernière série parue (09/12/2026, _portfolio/actu.ps1)
+   Game'in Reims 2026 dans l'univers de sa série : arcade + Japon (cyan, rose, ambre, police pixel),
+   un bandeau en diagonale (annonce d'événement, moins de 15 % de la surface, comme le permet la charte),
+   la grande photo dans un cadre de sélection de jeu vidéo et deux « cartes de personnage ».
+   Aucun filtre sur les photos, aucun texte sur un visage, aucune animation au défilement ni en boucle.
+   ========================================================= */
+@font-face{font-family:"DotGothic16";src:url("../fonts/dotgothic16-subset.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.home-actu{--ac-cyan:#5ce1e6;--ac-rose:#ff3d8b;--ac-ambre:#ff9638;--ac-nuit:#08090a;--ac-os:#f6f2ea;--ac-os2:rgba(246,242,234,.76);--ac-px:"DotGothic16","MS Gothic",ui-monospace,monospace;position:relative;isolation:isolate;overflow:hidden;padding:clamp(5.5rem,10vw,8rem) var(--amb-gutter,clamp(20px,6vw,96px)) clamp(4rem,8vw,6.5rem);background:radial-gradient(55% 70% at 88% 45%,rgba(92,225,230,.17),transparent 70%),radial-gradient(45% 60% at 8% 95%,rgba(255,61,139,.15),transparent 70%),#08090a;color:var(--ac-os);border-block:1px solid rgba(246,242,234,.1)}
+.home-actu::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(246,242,234,.04) 0 1px,transparent 1px 9px);-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 90%);mask-image:linear-gradient(180deg,#000 10%,transparent 90%)}
+
+/* Le bandeau en diagonale */
+.actu-bande{position:absolute;top:1.5rem;left:-4%;right:-4%;margin:0;padding:.6rem 0 .5rem;overflow:hidden;white-space:nowrap;background:var(--ac-rose);color:var(--ac-nuit);rotate:-1.6deg;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:1.2rem;line-height:1;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 0 rgba(8,9,10,.55)}
+.actu-bande-int{display:inline-flex;gap:1.1rem;padding-left:1.2rem}
+.actu-etoile{font-family:var(--body,'DM Sans'),sans-serif;font-size:.9rem}
+
+.actu-grille{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(2rem,5vw,5.5rem);align-items:center;max-width:1440px;margin:0 auto}
+/* Le texte */
+.actu-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 1.2rem;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ac-cyan)}
+.actu-neuf{padding:.32rem .55rem .26rem;background:var(--ac-ambre);color:var(--ac-nuit);font-weight:700}
+.actu-ja{margin:0 0 .35rem;font-family:var(--ac-px);font-size:clamp(1rem,1.6vw,1.3rem);letter-spacing:.22em;color:var(--ac-ambre)}
+.actu-titre{margin:0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(3.6rem,8.2vw,8.4rem);line-height:.86;letter-spacing:.005em;text-transform:uppercase;color:var(--ac-os);text-shadow:.045em .045em 0 var(--ac-cyan),.09em .09em 0 rgba(255,61,139,.6)}
+.actu-titre span{display:block;color:var(--ac-ambre);text-shadow:.045em .045em 0 rgba(92,225,230,.85)}
+.actu-accroche{margin:1.4rem 0 0;max-width:30ch;font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.45;color:var(--ac-os)}
+.actu-stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.actu-stats li{display:flex;align-items:baseline;gap:.45rem;margin:0;padding:.55rem .85rem .5rem;border:1px solid rgba(92,225,230,.5);background:rgba(92,225,230,.07);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-os2)}
+.actu-stats b{font-family:var(--ac-px);font-weight:400;font-size:1.55rem;line-height:1;letter-spacing:0;color:var(--ac-cyan)}
+.actu-stats sup{font-size:.55em;vertical-align:super;line-height:0;text-transform:none}
+.actu-infos{margin:1rem 0 0;font-size:.88rem;line-height:1.5;color:var(--ac-os2)}
+.actu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.8rem;margin-top:2.1rem}
+/* Le bouton : « appuyez sur Start » — il s'enfonce et se remplit en trois temps, comme un écran de jeu */
+.actu-cta{position:relative;display:inline-flex;align-items:center;gap:.8rem;min-height:56px;padding:.95rem 1.6rem;border:2px solid var(--ac-ambre);color:var(--ac-os);font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;isolation:isolate;overflow:hidden;box-shadow:6px 6px 0 var(--ac-rose);transition:color .2s steps(2,end),box-shadow .2s steps(2,end),translate .2s steps(2,end)}
+.actu-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ac-ambre);transform:scaleX(0);transform-origin:0 50%;transition:transform .36s steps(4,end)}
+.actu-cta-icone{flex:none;width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--ac-ambre);transition:border-color .2s steps(2,end)}
+.actu-cta-fleche{display:inline-block;transition:translate .3s steps(3,end)}
+/* Clavier, et souris seulement (au doigt, un survol « collerait » après le toucher : l'appui suffit) */
+.actu-cta:focus-visible{color:var(--ac-nuit);box-shadow:2px 2px 0 var(--ac-rose);translate:4px 4px}
+.actu-cta:focus-visible::before{transform:none}
+.actu-cta:focus-visible .actu-cta-icone{border-left-color:var(--ac-nuit)}
+.actu-cta:focus-visible .actu-cta-fleche{translate:5px 0}
+@media (hover:hover){
+  .actu-cta:hover{color:var(--ac-nuit);box-shadow:2px 2px 0 var(--ac-rose);translate:4px 4px}
+  .actu-cta:hover::before{transform:none}
+  .actu-cta:hover .actu-cta-icone{border-left-color:var(--ac-nuit)}
+  .actu-cta:hover .actu-cta-fleche{translate:5px 0}
+  }
+/* Au doigt : le bouton s'enfonce dans son ombre pendant l'appui, comme une touche d'arcade */
+.actu-cta:active{translate:6px 6px;box-shadow:0 0 0 var(--ac-rose);color:var(--ac-nuit)}
+.actu-cta:active::before{transform:none}
+.actu-lien{display:inline-flex;align-items:center;min-height:44px;color:var(--ac-os);font-size:.82rem;letter-spacing:.05em;text-decoration:underline;text-decoration-color:var(--ac-cyan);text-decoration-thickness:2px;text-underline-offset:.35em}
+.actu-lien:focus-visible{color:var(--ac-cyan)}
+@media (hover:hover){.actu-lien:hover{color:var(--ac-cyan)}}
+.actu-cta:focus-visible,.actu-lien:focus-visible{outline:2px solid var(--ac-cyan);outline-offset:5px}
+
+/* Les photos : la grande vue dans un cadre de sélection, deux cartes de personnage aux coins */
+.actu-photos{position:relative;display:block;padding:2.4rem 2rem 3.6rem 2.6rem;color:inherit;text-decoration:none}
+.actu-cadre{position:relative;display:block;background:#000}
+.actu-cadre--une{aspect-ratio:16 / 9}
+.actu-cadre--une .actu-img{position:absolute;inset:0}
+.actu-img{display:block;width:100%;height:100%;object-fit:cover}
+.actu-coins{--c:var(--ac-ambre);--l:24px;--t:3px;position:absolute;inset:-11px;pointer-events:none;background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 0 0/var(--t) var(--l),linear-gradient(var(--c),var(--c)) 100% 0/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 100% 0/var(--t) var(--l),linear-gradient(var(--c),var(--c)) 0 100%/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 0 100%/var(--t) var(--l),linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 100% 100%/var(--t) var(--l);background-repeat:no-repeat;transition:inset .3s steps(3,end)}
+.actu-cadre--carte{position:absolute;z-index:2;width:25%;padding:6px 6px 28px;background:var(--ac-os);box-shadow:0 20px 40px -16px rgba(0,0,0,.95);transition:rotate .45s cubic-bezier(.2,.7,.2,1),translate .45s cubic-bezier(.2,.7,.2,1)}
+.actu-cadre--carte .actu-img{height:auto;aspect-ratio:4 / 5}
+.actu-carte-leg{position:absolute;left:8px;right:8px;bottom:7px;overflow:hidden;font-family:var(--ac-px);font-size:.68rem;line-height:1.2;white-space:nowrap;text-overflow:ellipsis;color:var(--ac-nuit)}
+.actu-cadre--a{left:0;bottom:0;rotate:-6deg}
+.actu-cadre--b{right:0;top:0;rotate:5deg}
+@media (hover:hover){
+  .actu-grille:has(.actu-cta:hover,.actu-photos:hover) .actu-coins{inset:-4px}
+  .actu-grille:has(.actu-cta:hover,.actu-photos:hover) .actu-cadre--a{rotate:-10deg;translate:-8px 4px}
+  .actu-grille:has(.actu-cta:hover,.actu-photos:hover) .actu-cadre--b{rotate:9deg;translate:8px -4px}
+}
+.actu-grille:has(.actu-cta:focus-visible) .actu-coins{inset:-4px}
+
+/* Tablette et téléphone */
+@media (max-width:900px){
+  .home-actu{padding-top:clamp(5rem,16vw,6rem)}
+  .actu-grille{grid-template-columns:minmax(0,1fr);gap:2.6rem}
+  /* Les cartes passent sous la grande photo : elle reste lisible en entier, les cartes n'en couvrent que les coins du bas */
+  .actu-photos{padding:.9rem .6rem clamp(5.5rem,24vw,9rem)}
+  .actu-cadre--carte{width:27%;padding:5px 5px 22px}
+  .actu-cadre--a{left:1%;bottom:0}
+  .actu-cadre--b{right:1%;top:auto;bottom:.9rem}
+  .actu-carte-leg{font-size:.6rem;bottom:5px}
+}
+@media (max-width:520px){
+  .actu-bande{font-size:1rem;top:1.2rem}
+  .actu-titre{font-size:clamp(3.2rem,17vw,4.6rem)}
+  .actu-stats b{font-size:1.3rem}
+  .actu-cta{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .actu-cta,.actu-cta::before,.actu-cta-fleche,.actu-coins,.actu-cadre--carte{transition:none}
+  .actu-grille:has(.actu-cta:hover,.actu-photos:hover) .actu-cadre--a,.actu-grille:has(.actu-cta:hover,.actu-photos:hover) .actu-cadre--b{translate:none}
+  .actu-cta:is(:hover,:focus-visible,:active){translate:none}
+}
+@media print{.home-actu{display:none}}

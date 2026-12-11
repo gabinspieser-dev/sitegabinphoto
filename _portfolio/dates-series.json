@@ -1,0 +1,16 @@
+{
+  "_lisezmoi": "Dates des séries (09/12/2026), pour ranger la page Séries du plus récent au plus ancien. « tri » : AAAA-MM-JJ, la première date prouvée. « affiche » : ce que montre le sommaire. Laisser « tri » vide quand la date n'est pas prouvée : la série garde sa place, après les séries datées. Après un changement : relancer generer-pages.ps1.",
+  "conventions": { "tri": "2026-11-21", "affiche": "21 et 22 novembre 2026", "source": "conventions.json et page de la série (Game’in Reims 2026)" },
+  "mika": { "tri": "2026-08-28", "affiche": "Août – sept. 2026", "source": "Foire en Scène 2026 : du 28 août au 7 septembre 2026 (chalons-tourisme.com, jds.fr). Jour exact du concert non vérifié." },
+  "julien-dore": { "tri": "2026-08-28", "affiche": "Août – sept. 2026", "source": "Foire en Scène 2026 : du 28 août au 7 septembre 2026 (chalons-tourisme.com, jds.fr). Jour exact du concert non vérifié." },
+  "feu-chatterton": { "tri": "2026-08-28", "affiche": "Août – sept. 2026", "source": "Foire en Scène 2026 : du 28 août au 7 septembre 2026 (chalons-tourisme.com, jds.fr). Jour exact du concert non vérifié." },
+  "anna-winkin": { "tri": "2026-08-21", "affiche": "21 août 2026", "source": "donnees.json (Place aux Artistes, Wavre)" },
+  "electro-symphony": { "tri": "2026-04-12", "affiche": "12 avril 2026", "source": "donnees.json et page electro-symphony-reims-arena.html" },
+  "ina-forsman": { "tri": "", "affiche": "", "source": "date inconnue : à demander" },
+  "stomy-bugsy": { "tri": "", "affiche": "", "source": "date inconnue : à demander" },
+  "christophe-mae": { "tri": "", "affiche": "", "source": "date inconnue : à demander (il était à l’affiche de Foire en Scène 2026 ; photos de ce concert-là ? non vérifié)" },
+  "m-pokora": { "tri": "", "affiche": "", "source": "date inconnue : à demander (il était à l’affiche de Foire en Scène 2026 ; photos de ce concert-là ? non vérifié)" },
+  "silda": { "tri": "", "affiche": "", "source": "date inconnue : à demander" },
+  "madelaine": { "tri": "", "affiche": "", "source": "date inconnue : à demander" },
+  "instantanes": { "tri": "", "affiche": "", "source": "hors-série qui mêle plusieurs concerts : reste à la fin" }
+}

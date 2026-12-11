@@ -61,9 +61,6 @@ html.sc-js .sc-fond[data-cote="centre"]{--fx:50%}
 .sc-ouverture-texte{grid-row:2;position:relative;z-index:2;align-self:end;padding-bottom:clamp(1rem,6vh,4rem)}
 .sc-kicker{margin:0;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sc-ink2)}
 .sc-nom{margin:.3em 0 0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(4.5rem,15vw,15rem);line-height:.78;letter-spacing:-.01em;color:var(--sc-ink)}
-/* Le nom mord sur le bord de la photo (zone de fond uni), comme une couverture de magazine */
-.sc--ouverture[data-cote="droite"] .sc-ouverture-texte{justify-self:end;margin-right:calc(-1 * clamp(2rem,4.5vw,5.5rem))}
-.sc--ouverture[data-cote="gauche"] .sc-ouverture-texte{justify-self:start;margin-left:calc(-1 * clamp(2rem,4.5vw,5.5rem))}
 .sc--ouverture[data-cote="gauche"] .serie-fil{grid-column:2}
 /* Garde-fou : le bloc de texte occupe toute sa colonne et sert de repère de largeur ; un nom long (Christophe…)
    rétrécit juste assez pour ne jamais sortir de l'écran. --nl = lettres du mot le plus long (fichier <série>-couleurs.css). */
@@ -71,11 +68,15 @@ html.sc-js .sc-fond[data-cote="centre"]{--fx:50%}
 .sc--ouverture[data-cote="droite"]:not(.sc--ouv-paysage) .sc-ouverture-texte{justify-content:end}
 .sc--ouverture[data-cote="gauche"]:not(.sc--ouv-paysage) .sc-ouverture-texte{justify-content:start}
 :where(.sc--ouverture:not(.sc--ouv-paysage)) .sc-nom{font-size:min(clamp(4.5rem,15vw,15rem),100cqi / (var(--nl,6) * .42))}
+/* Nom avec une lettre accentuée (classe posée par scenes.ps1) : en Bebas, l'accent monte à 0,87 em ; un interligne de 1 l'écarte de la ligne du dessus */
+.sc-nom--accent{line-height:1}
 .sc-titre{margin:1.4rem 0 0;font-size:clamp(1.05rem,1.6vw,1.35rem);color:var(--sc-ink)}
 .sc-contexte{margin:.5rem 0 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sc-acc)}
 .sc-cue{display:inline-flex;align-items:center;gap:.8rem;min-height:44px;margin-top:1.6rem;color:var(--sc-ink);text-decoration:none;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
 .sc-cue::after{content:"";width:46px;height:1px;background:currentColor;transform-origin:0 50%;transition:transform .5s var(--amb-ease,ease)}
-.sc-cue:hover::after,.sc-cue:focus-visible::after{transform:scaleX(1.6)}
+/* Survol réservé aux souris (11/12/2026) : au doigt, rien ne reste « survolé » après l’appui ; le clavier garde :focus-visible */
+.sc-cue:focus-visible::after{transform:scaleX(1.6)}
+@media (hover:hover){.sc-cue:hover::after{transform:scaleX(1.6)}}
 
 /* ---------- Texte éditorial ---------- */
 .sc--texte{display:flex;justify-content:center;padding-block:clamp(6rem,20vh,13rem)}
@@ -113,17 +114,22 @@ html.sc-js .sc-fond[data-cote="centre"]{--fx:50%}
 .sc-rail{position:fixed;top:50%;right:clamp(.6rem,1.4vw,1.5rem);z-index:30;translate:0 -50%;opacity:0;transition:opacity .5s ease}
 .sc-rail.est-visible{opacity:1}
 .sc-rail ol{display:grid;gap:.35rem;margin:0;padding:0;list-style:none}
-.sc-rail a{display:flex;align-items:center;justify-content:flex-end;gap:.7rem;min-height:26px;color:var(--sc-ink2);text-decoration:none;font-size:.7rem;letter-spacing:.12em}
+.sc-rail a{display:flex;align-items:center;justify-content:flex-end;gap:.7rem;color:var(--sc-ink2);text-decoration:none;font-size:.7rem;letter-spacing:.12em}
 .sc-rail a::after{content:"";width:14px;height:1px;background:currentColor;transition:width .45s var(--amb-ease,ease),background-color .45s}
 .sc-rail a span{opacity:0;translate:6px 0;white-space:nowrap;transition:opacity .35s,translate .35s}
-.sc-rail a:hover span,.sc-rail a:focus-visible span{opacity:1;translate:0 0}
+.sc-rail a:focus-visible span{opacity:1;translate:0 0}
+@media (hover:hover){.sc-rail a:hover span{opacity:1;translate:0 0}}
 .sc-rail a[aria-current="true"]{color:var(--sc-ink)}
 .sc-rail a[aria-current="true"]::after{width:36px;background:var(--sc-acc)}
+/* 10/12/2026 : un rail de 40 repères (Game'in Reims) dépassait l'écran d'un portable (8 repères hors d'atteinte à
+   1366×657). Chaque repère prend au plus sa part de la hauteur disponible (--rail-n posé par series.js). */
+.sc-rail{--rail-dispo:calc(100dvh - 12rem)}
+.sc-rail a{min-height:0;height:min(26px,calc(var(--rail-dispo) / var(--rail-n,12) - .35rem))}
 .page-scenes .serie-compteur{display:none}
 
 /* ---------- Dévoilement des photos (une seule fois ; jamais si le visiteur réduit les animations) ---------- */
 html.sc-js:not(.serie-calme) .sc-photo.est-cache .photo-open{clip-path:inset(9% 0 9% 0);opacity:0}
-html.sc-js:not(.serie-calme) .sc-photo.est-vu .photo-open{clip-path:inset(0 0 0 0);opacity:1;transition:clip-path 1.3s var(--amb-ease,ease),opacity .9s ease}
+html.sc-js:not(.serie-calme) .sc-photo.est-vu .photo-open{clip-path:inset(0 0 0 0);opacity:1;transition:clip-path .9s var(--amb-ease,ease),opacity .6s ease}
 
 /* ---------- Tablette ---------- */
 @media (max-width:1100px){
@@ -138,7 +144,7 @@ html.sc-js:not(.serie-calme) .sc-photo.est-vu .photo-open{clip-path:inset(0 0 0 
   .sc--ouverture{display:block;min-height:0;padding-top:.4rem}
   .sc--ouverture .sc-ouverture-texte{padding:0 0 1.6rem}
   .sc-nom{font-size:min(clamp(4rem,23vw,7.5rem),100cqi / (var(--nl,6) * .42))}
-  .sc--ouverture[data-cote] .sc-ouverture-texte{margin:0;justify-self:auto}
+  .sc--ouverture[data-cote] .sc-ouverture-texte{justify-self:auto}
   .sc--ouverture[data-cote]:not(.sc--ouv-paysage) .sc-ouverture-texte{justify-content:start}
   .sc--ouverture .sc-photo,.sc--monumental .sc-photo,.sc--final .sc-photo,.sc--asym .sc-photo,.sc-duo .sc-photo{width:auto;max-width:none;margin-inline:-5vw}
   .sc-legende{padding-inline:5vw}
@@ -162,6 +168,14 @@ html.sc-js:not(.serie-calme) .sc-photo.est-vu .photo-open{clip-path:inset(0 0 0 
 /* Encre sombre : scène sur fond clair (papier, gris de galerie) — déduite de la couleur du fond par le générateur */
 .sc[data-encre="sombre"]{--sc-ink:#141414;--sc-ink2:rgba(20,20,20,.68);--sc-acc:var(--acc-sombre,#5a1414)}
 .sc[data-encre="sombre"] .sc-mot{color:rgba(20,20,20,.08)}
+/* 10/12/2026 : avec le calque fixe, le fond passait au clair dès que cette scène atteignait le milieu de l'écran, alors que
+   la fin de la scène précédente (légende en encre claire) était encore à l'écran : texte clair sur fond clair, illisible.
+   Une scène à encre sombre porte donc son propre fond, fondu dans ses marges (où il n'y a pas de texte),
+   et series.js ne passe plus le calque au clair. */
+html[data-sc-claire] .sc-rail{--sc-ink:#141414;--sc-ink2:rgba(20,20,20,.68);--sc-acc:var(--acc-sombre,#5a1414)}
+html[data-sc-claire] .sc-rail a[aria-current="true"]::after{background:currentColor}
+html.sc-js .sc[data-encre="sombre"]{isolation:isolate}
+html.sc-js .sc[data-encre="sombre"]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 65% at 50% 45%,color-mix(in srgb,var(--h) 30%,transparent),transparent 72%),linear-gradient(90deg,var(--g),var(--d));-webkit-mask-image:linear-gradient(transparent,#000 3rem,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(transparent,#000 3rem,#000 calc(100% - 3rem),transparent)}
 
 /* Texte court sous une composition */
 .sc-note{position:relative;z-index:2;max-width:38ch;margin:clamp(1.5rem,4vh,2.5rem) 0 0;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55;color:var(--sc-ink2)}
@@ -171,7 +185,7 @@ html.sc-js:not(.serie-calme) .sc-photo.est-vu .photo-open{clip-path:inset(0 0 0 
 .sc--ouv-paysage{display:block;min-height:0;padding-top:.6rem}
 .sc--ouv-paysage .serie-fil{padding:0 0 1rem}
 .sc--ouv-paysage .sc-photo{width:min(100%,calc((100 * var(--u) - var(--sc-head) - 13rem) * var(--r)));margin:0 auto}
-.sc--ouv-paysage .sc-ouverture-texte{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:.4rem 3rem;margin:clamp(1.2rem,3vh,2rem) 0 0!important;padding:0;justify-self:auto}
+.sc--ouv-paysage .sc-ouverture-texte{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:1.1rem 3rem;margin:clamp(1.2rem,3vh,2rem) 0 0!important;padding:0;justify-self:auto}
 .sc--ouv-paysage .sc-kicker{grid-column:1 / -1}
 .sc--ouv-paysage .sc-nom{grid-row:2;margin:0;font-size:clamp(3.5rem,9vw,9rem)}
 .sc--ouv-paysage .sc-titre,.sc--ouv-paysage .sc-contexte,.sc--ouv-paysage .sc-cue{grid-column:2;margin:0}
@@ -187,7 +201,7 @@ html.sc-js:not(.serie-calme) .sc-photo.est-vu .photo-open{clip-path:inset(0 0 0 
 /* Carton : un titre plein écran entre deux parties (les actes de Mika) */
 .sc--carton{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:calc(78 * var(--u));padding-block:clamp(4rem,12vh,8rem)}
 .sc-carton-kicker{margin:0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:.3em;color:var(--sc-acc)}
-.sc-carton-titre{margin:.2em 0 0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(3.5rem,11vw,11rem);line-height:.86;color:var(--sc-ink)}
+.sc-carton-titre{margin:.2em 0 0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(3.5rem,11vw,11rem);line-height:.95;color:var(--sc-ink)}
 .sc-carton-sous{margin:1.2rem 0 0;max-width:36ch;font-size:clamp(1.05rem,1.6vw,1.4rem);color:var(--sc-ink2)}
 
 /* Trio : trois photos d'une même séquence, à hauteur égale, celle du milieu décalée */
@@ -236,7 +250,7 @@ html.serie-js:not(.serie-calme) .serie-seq-cadre>.sc-photo.is-actif{opacity:1;vi
 }
 @media (max-width:700px){
   .sc--ouv-paysage .sc-photo{width:auto;margin-inline:-5vw}
-  .sc--ouv-paysage .sc-ouverture-texte{grid-template-columns:1fr;gap:.6rem}
+  .sc--ouv-paysage .sc-ouverture-texte{grid-template-columns:1fr;gap:.9rem}
   .sc--ouv-paysage .sc-nom,.sc--ouv-paysage .sc-titre,.sc--ouv-paysage .sc-contexte,.sc--ouv-paysage .sc-cue{grid-column:1;grid-row:auto;padding:0}
   .sc--ouv-paysage .sc-nom{font-size:clamp(3.2rem,17vw,5.5rem)}
   /* Trio et planche : une bande qui défile au doigt, une photo à la fois */
@@ -248,7 +262,7 @@ html.serie-js:not(.serie-calme) .serie-seq-cadre>.sc-photo.is-actif{opacity:1;vi
   .sc--carton{min-height:60svh;padding-block:4rem}
   .sc--respiration{padding-block:4.5rem}
   .sc--respiration .sc-photo{width:72%;margin:0}
-  .sc--partage .sc-duo{gap:0}
+  
   .sc--partage .sc-duo .sc-photo{margin-inline:0}
   .sc--pleine .sc-photo{width:100%;margin:0}
   .sc-note{margin-top:1.4rem}

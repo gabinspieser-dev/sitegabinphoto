@@ -16,7 +16,7 @@
 
 /* ---------- En-tête et sommaire ---------- */
 .kq-entete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:end;max-width:1500px;margin:0 auto;padding:clamp(2rem,6vh,4rem) var(--kq-gut) clamp(2.5rem,7vh,5rem)}
-.kq-entete h1{margin:.7rem 0 0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(3.4rem,7.6vw,7.6rem);line-height:.88;letter-spacing:.005em;text-transform:uppercase;color:var(--kq-ink)}
+.kq-entete h1{margin:.7rem 0 0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(3.4rem,7.6vw,7.6rem);line-height:.94;letter-spacing:.005em;text-transform:uppercase;color:var(--kq-ink)}
 .kq-lede{margin:1.4rem 0 0;max-width:34ch;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;color:var(--kq-ink)}
 .kq-entete .kq-lede{align-self:end;justify-self:end}
 /* Sommaire repliable : une barre fine qui se déplie en table des matières (details/summary natif) */
@@ -29,20 +29,22 @@
 .kq-som-icone{position:relative;width:1.6rem;height:1.6rem;margin-left:auto;border:1px solid rgba(244,240,232,.5);border-radius:50%;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s ease}
 .kq-som-icone::before,.kq-som-icone::after{content:"";position:absolute;top:50%;left:50%;width:.7rem;height:1.5px;background:var(--kq-ink);translate:-50% -50%}
 .kq-som-icone::after{rotate:90deg;transition:opacity .25s ease}
-.kq-sommaire summary:hover .kq-som-icone{border-color:var(--kq-ink);transform:rotate(90deg)}
+/* Survol réservé aux souris (11/12/2026) : au doigt, rien ne reste « survolé » après l’appui ; le clavier garde :focus-visible */
+@media (hover:hover){.kq-sommaire summary:hover .kq-som-icone{border-color:var(--kq-ink)}.kq-sommaire:not([open]) summary:hover .kq-som-icone{transform:rotate(90deg)}}
 .kq-sommaire[open] .kq-som-icone{transform:rotate(180deg)}
 .kq-sommaire[open] .kq-som-icone::after{opacity:0}
 @keyframes kq-deplie{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
 .kq-sommaire[open] .kq-sommaire-liste{animation:kq-deplie .45s cubic-bezier(.2,.7,.2,1)}
 .kq-sommaire-liste{padding-bottom:1.2rem}
-.kq-sommaire ol{margin:0;padding:0;list-style:none;columns:3;column-gap:clamp(1.5rem,3vw,2.5rem)}
+.kq-sommaire ol{margin:0;padding:0;list-style:none;column-gap:clamp(1.5rem,3vw,2.5rem)}
 .kq-sommaire li{margin:0;break-inside:avoid}
 .kq-sommaire a{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;column-gap:.7rem;align-items:baseline;padding:.6rem 0 .55rem;border-bottom:1px solid rgba(244,240,232,.16);color:var(--kq-ink);text-decoration:none}
 .kq-som-num{font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:1.05rem;letter-spacing:.04em;color:var(--kq-ink2)}
 .kq-som-nom{font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1;letter-spacing:.02em;transition:letter-spacing .35s ease}
 .kq-som-titre{grid-column:2;margin-top:.15rem;font-size:.8rem;line-height:1.35;color:var(--kq-ink2)}
 .kq-som-n{grid-column:3;grid-row:1;font-size:.8rem;color:var(--kq-ink2)}
-.kq-sommaire a:hover .kq-som-nom,.kq-sommaire a:focus-visible .kq-som-nom{letter-spacing:.07em}
+.kq-sommaire a:focus-visible .kq-som-nom{letter-spacing:.07em}
+@media (hover:hover){.kq-sommaire a:hover .kq-som-nom{letter-spacing:.07em}}
 .kq-sommaire a:focus-visible{outline:2px solid var(--kq-ink);outline-offset:3px}
 
 /* ---------- Le kiosque ---------- */
@@ -55,14 +57,20 @@
 .kq-portrait .kq-lien{aspect-ratio:4 / 5}
 .kq-lien:focus-visible{outline:3px solid var(--kq-ink);outline-offset:4px}
 .kq-photos{position:absolute;inset:0;z-index:0;background:#000}
-.kq-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.kq-img{position:absolute;inset:var(--kq-haut,0%) 0 0;width:100%;height:calc(100% - var(--kq-haut,0%));object-fit:cover;object-position:50% 30%;transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .kq-img--2{opacity:0}
-.kq-couv:is(:hover,:focus-within) .kq-img--2,.kq-couv.kq-actif .kq-img--2{opacity:1}
-.kq-couv:is(:hover,:focus-within) .kq-img{transform:scale(1.045)}
-.kq-couv:is(:hover,:focus-within) .kq-lien{box-shadow:0 50px 90px -36px rgba(0,0,0,.95)}
+/* Au doigt, la 2e photo apparaît quand la couverture est à l’écran (kiosque.js, classe kq-actif) */
+.kq-couv.kq-actif .kq-img--2{opacity:1}
+@media (hover:hover){
+  .kq-couv:is(:hover,:focus-within) .kq-img--2{opacity:1}
+  .kq-couv:is(:hover,:focus-within) .kq-img{transform:scale(1.045)}
+  .kq-couv:is(:hover,:focus-within) .kq-lien{box-shadow:0 50px 90px -36px rgba(0,0,0,.95)}
+}
 
 /* Anatomie d'une couverture : bandeau de tête, titre, lignes de couverture, code-barres */
-.kq-une{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;padding:var(--kq-pad)}
+.kq-une{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:var(--kq-pad)}
+/* 10/12/2026 : colonne bornée. Sans elle, la colonne prenait la largeur de son contenu le plus large (280 px)
+   et dépassait la couverture : à 320 px et sur tablette, « N° 02 » sortait du cadre à droite. */
 .kq-une::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.5) 22%,rgba(0,0,0,.16) 40%,rgba(0,0,0,0) 50%,rgba(0,0,0,0) 56%,rgba(0,0,0,.6) 74%,rgba(0,0,0,.88) 100%)}
 .kq-clair-haut .kq-une::before{background:linear-gradient(180deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,.34) 44%,rgba(0,0,0,0) 56%,rgba(0,0,0,.6) 74%,rgba(0,0,0,.88) 100%)}
 .kq-clair-bas .kq-une::before{background:linear-gradient(180deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.5) 22%,rgba(0,0,0,.16) 40%,rgba(0,0,0,0) 48%,rgba(0,0,0,.72) 66%,rgba(0,0,0,.92) 100%)}
@@ -117,7 +125,7 @@
 .kq--silda .kq-titre{color:#b9ccff}
 /* Madelaine : minuscules turquoise, composition centrée et aérée */
 .kq--madelaine .kq-une{text-align:center}
-.kq--madelaine .kq-centre{justify-self:center;padding-top:1.2rem}
+.kq--madelaine .kq-centre{justify-self:center;}
 .kq--madelaine .kq-nom{font-family:var(--body,'DM Sans'),sans-serif;font-weight:500;text-transform:lowercase;letter-spacing:-.06em;color:#6ce3eb}
 .kq--madelaine .kq-pied{justify-items:center;padding-right:0}
 .kq--madelaine .kq-code{display:none}
@@ -130,13 +138,14 @@
 .kq-bandeau .kq-titre,.kq-bandeau .kq-accroche{margin:0;max-width:36ch}
 .kq-cta{margin-top:.6rem;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--kq-ink)}
 .kq-cta span{display:inline-block;transition:translate .3s ease}
-.kq-bandeau:is(:hover,:focus-within) .kq-cta span{translate:.4rem 0}
+@media (hover:hover){.kq-bandeau:is(:hover,:focus-within) .kq-cta span{translate:.4rem 0}}
 .kq--ina .kq-lien{background:#050505}
 .kq--ina .kq-nom{color:transparent;-webkit-text-stroke:1.5px var(--kq-ink);text-shadow:none}
 .kq--ina .kq-photos{position:relative;inset:auto;justify-self:center;width:min(100%,calc(min(68vh,620px) * .714));aspect-ratio:2160 / 3025;padding:12px;background:#f1efea}
 .kq--ina .kq-img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-position:50% 50%}
 .kq--instantanes .kq-lien{background:#0d0b09}
 .kq--instantanes .kq-tete span:first-child{color:#ffd36b}
+.kq-couv .kq-nom--accent{line-height:1}
 .kq--instantanes .kq-titre{font-family:"Courier New",ui-monospace,monospace;color:#ffd36b}
 .kq-pile{position:relative;height:min(60vh,520px);min-height:280px;container-type:size}
 .kq-tirage{position:absolute;width:min(44cqw,calc(48cqh - 16px));padding:7px 7px 28px;background:#f4f1ea;box-shadow:0 22px 44px -18px rgba(0,0,0,.85);transition:rotate .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
@@ -145,10 +154,12 @@
 .kq-tirage:nth-child(2){left:46%;top:0;rotate:7deg}
 .kq-tirage:nth-child(3){left:12%;top:36%;rotate:4deg}
 .kq-tirage:nth-child(4){left:50%;top:32%;rotate:-6deg}
-.kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(1){rotate:-14deg;translate:-6% -3%}
-.kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(2){rotate:11deg;translate:6% -4%}
-.kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(3){rotate:1deg;translate:-5% 4%}
-.kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(4){rotate:-10deg;translate:7% 5%}
+@media (hover:hover){
+  .kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(1){rotate:-14deg;translate:-6% -3%}
+  .kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(2){rotate:11deg;translate:6% -4%}
+  .kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(3){rotate:1deg;translate:-5% 4%}
+  .kq--instantanes:is(:hover,:focus-within) .kq-tirage:nth-child(4){rotate:-10deg;translate:7% 5%}
+}
 
 /* ---------- Entractes : une citation pleine page entre deux filets ---------- */
 .kq-entracte{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;margin-block:clamp(2.5rem,8vh,5rem);padding-block:clamp(2.2rem,7vh,4.5rem);border-top:1px solid rgba(244,240,232,.24);border-bottom:1px solid rgba(244,240,232,.24)}
@@ -156,7 +167,7 @@
 .kq-entracte-num{color:var(--kq-ink)}
 .kq-citation{margin:0}
 .kq-citation blockquote{margin:0}
-.kq-entracte .kq-citation p{margin:0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(2.3rem,5.2vw,5.4rem);line-height:.94;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance;color:var(--kq-ink)}
+.kq-entracte .kq-citation p{margin:0;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-weight:400;font-size:clamp(2.3rem,5.2vw,5.4rem);line-height:1.06;letter-spacing:.005em;text-transform:uppercase;text-wrap-style:balance;color:var(--kq-ink)}
 .kq-citation em,.kq-ambiance h2 em{font-style:normal;color:var(--tone,#e8a27c);transition:color 1s ease}
 .kq-citation figcaption{margin-top:1.4rem;font-size:.8rem;letter-spacing:.06em;color:var(--kq-ink2)}
 .kq-citation figcaption::before{content:"— "}
@@ -202,3 +213,170 @@
   .kq--anna .kq-centre{padding-top:3.4rem}
   .kq-tampon{top:2.6rem}
 }
+
+/* ---------- Hors-série Conventions (09/12/2026) : un bandeau aux couleurs de l'univers arcade + Japon ----------
+   Police pixel DotGothic16 (licence OFL, assets/fonts) pour les mots japonais et le sous-titre ; photo encadrée
+   de coins de sélection de jeu vidéo ; au survol, la vignette monte en trois images. Aucun filtre sur les photos. */
+@font-face{font-family:"DotGothic16";src:url("../fonts/dotgothic16-subset.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.kq--conventions .kq-lien{background:#08090a;min-height:min(62vh,560px)}
+.kq--conventions .kq-lien::after{content:"";position:absolute;inset:0;z-index:3;border:1px solid rgba(92,225,230,.38);pointer-events:none}
+.kq--conventions .kq-tete span:first-child{color:#5ce1e6}
+.kq-cv-ja{margin:0;font-family:"DotGothic16","MS Gothic",monospace;font-size:clamp(.9rem,1.3vw,1.1rem);letter-spacing:.16em;color:#ff9638}
+.kq--conventions .kq-nom{text-shadow:.05em .05em 0 rgba(92,225,230,.85)}
+.kq--conventions .kq-titre{font-family:"DotGothic16","MS Gothic",monospace;letter-spacing:.03em;color:#5ce1e6}
+.kq-cv-photos{position:relative;justify-self:center;width:100%;padding:0 0 1.2rem 1.2rem}
+.kq-cv-ecran{position:relative;display:block}
+.kq-cv-photos .cv-cadre{position:relative;display:block;overflow:hidden;background:#000}
+.kq-cv-img{display:block;width:100%;height:auto}
+.kq-cv-ecran .cv-coins{--c:#ff9638;--l:16px;--t:3px;position:absolute;inset:-7px;pointer-events:none;background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 0 0/var(--t) var(--l),linear-gradient(var(--c),var(--c)) 100% 0/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 100% 0/var(--t) var(--l),linear-gradient(var(--c),var(--c)) 0 100%/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 0 100%/var(--t) var(--l),linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) var(--t),linear-gradient(var(--c),var(--c)) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
+.kq-cv-vignette{position:absolute;left:0;bottom:0;width:22%;border:3px solid #08090a}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .kq-cv-vignette{transition:translate .3s steps(3,end)}
+  .kq--conventions:is(:hover,:focus-within) .kq-cv-vignette{translate:0 -.6rem}
+}
+
+/* =========================================================
+   Sommaire « table des matières » (09/12/2026)
+   Une ligne par série, à ses couleurs (les mêmes que sa couverture, kiosque-couleurs.css) :
+   une mini-couverture avec le motif de la série, le nom dans sa typographie, sa date quand elle est prouvée.
+   Dans la barre fermée : la dernière parution et une tranche par série, comme des magazines rangés.
+   ========================================================= */
+.kq-sommaire summary{flex-wrap:wrap;row-gap:.6rem}
+.kq-som-dernier{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;letter-spacing:.04em;color:var(--kq-ink)}
+.kq-som-dernier b,.kq-som-neuf,.kq-neuf{display:inline-block;padding:.18rem .42rem .16rem;background:#ff9638;color:#08090a;font-size:.6rem;font-weight:700;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;vertical-align:middle}
+.kq-neuf{margin-left:.5rem}
+.kq-som-tranches{display:flex;align-items:flex-end;gap:3px;height:30px;margin-left:auto}
+.kq-som-tranches i{display:block;width:7px;height:24px;background:linear-gradient(180deg,var(--h,#555),var(--d,#222));box-shadow:inset 0 0 0 1px rgba(244,240,232,.16);transition:height .3s cubic-bezier(.2,.7,.2,1)}
+.kq-som-tranches i:nth-child(3n+2){height:28px}.kq-som-tranches i:nth-child(4n+3){height:21px}
+.kq-som-tranches + .kq-som-icone{margin-left:.9rem}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .kq-sommaire summary:hover .kq-som-tranches i{height:30px}
+  .kq-sommaire summary:hover .kq-som-tranches i:nth-child(odd){transition-delay:.05s}
+}
+.kq-sommaire ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,3.5vw,3.5rem);columns:auto}
+.kq-som-item{--som-a:var(--kq-ink)}
+.kq-sommaire .kq-som-item a{position:relative;display:grid;grid-template-columns:2.4rem 46px minmax(0,1fr) auto;column-gap:1rem;align-items:center;padding:.8rem .5rem .8rem 0;border-bottom:1px solid rgba(244,240,232,.16);transition:background-color .35s ease}
+.kq-sommaire .kq-som-item a::before{content:"";position:absolute;left:-.9rem;top:.8rem;bottom:.8rem;width:3px;background:var(--som-a);transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.kq-som-item .kq-som-num{font-size:1.5rem;line-height:1}
+.kq-som-puce{position:relative;display:block;width:46px;aspect-ratio:4 / 5;overflow:hidden;background:radial-gradient(80% 60% at 50% 38%,color-mix(in srgb,var(--h,#555) 85%,transparent),transparent 78%),linear-gradient(160deg,var(--g,#222),var(--d,#111));box-shadow:0 10px 18px -10px rgba(0,0,0,.9),inset 0 0 0 1px rgba(244,240,232,.2);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.kq-som-puce i{position:absolute;inset:0}
+.kq-som-texte{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.6rem;row-gap:.15rem;min-width:0}
+.kq-som-item .kq-som-nom{grid-column:1;font-size:clamp(1.35rem,1.8vw,1.75rem)}
+.kq-som-neuf{grid-column:2;justify-self:start}
+.kq-som-item .kq-som-titre{grid-column:1 / -1;margin:0;color:var(--kq-ink2)}
+.kq-som-date{grid-column:1 / -1;font-size:.64rem;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--som-a) 55%,var(--kq-ink))}
+.kq-som-item .kq-som-n{grid-column:4;grid-row:1;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:1.3rem;color:var(--kq-ink2)}
+.kq-sommaire .kq-som-item a:focus-visible{background:color-mix(in srgb,var(--h,#888) 14%,transparent)}
+.kq-sommaire .kq-som-item a:focus-visible::before{transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .kq-sommaire .kq-som-item a:focus-visible .kq-som-puce{transform:translateY(-3px) rotate(-4deg)}
+}
+@media (hover:hover){
+  .kq-sommaire .kq-som-item a:hover{background:color-mix(in srgb,var(--h,#888) 14%,transparent)}
+  .kq-sommaire .kq-som-item a:hover::before{transform:none}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .kq-sommaire .kq-som-item a:hover .kq-som-puce{transform:translateY(-3px) rotate(-4deg)}
+}
+/* Chaque série garde son identité dans le sommaire */
+.kq-som--mika{--som-a:#f0cd6e}
+.kq-som--mika .kq-som-puce i{right:auto;width:6px;background:linear-gradient(#0e8a96 0 33.3%,#e5b651 0 66.6%,#2f3fae 0)}
+.kq-som--julien{--som-a:#f5c518}
+.kq-som--julien .kq-som-puce i{top:auto;height:9px;background:linear-gradient(90deg,transparent 0 55%,#08090a 55%) 0 0/7px 55% repeat-x,repeating-linear-gradient(90deg,#f5c518 0 6px,#08090a 6px 7px)}
+.kq-som--julien .kq-som-nom::after{content:"";display:block;width:1.6rem;height:.24rem;margin-top:.25rem;background:#f5c518}
+.kq-som--ina{--som-a:#e9e6df}
+.kq-som--ina .kq-som-puce{background:linear-gradient(160deg,#f1efea,#3a3a3a 55%,#050505)}
+.kq-som--ina .kq-som-puce i{inset:4px;border:1px solid rgba(8,9,10,.6)}
+/* Nom plein dans le sommaire : en contour de 1 px à 22-28 px, les lettres se confondaient (retour de l'utilisateur, 2026-12-10). Le contour reste sur la couverture et la page de la série, où le titre est grand. */
+.kq-som--ina .kq-som-nom{color:var(--kq-ink)}
+.kq-som--anna{--som-a:#ff9aa3}
+.kq-som--anna .kq-som-nom{font-family:Georgia,'Times New Roman',serif;font-style:italic;text-transform:none;letter-spacing:-.02em;color:#ff9aa3}
+.kq-som--anna .kq-som-puce i{inset:auto 5px 8px 5px;height:9px;border:1.5px solid #ff9aa3;rotate:-8deg}
+.kq-som--electro{--som-a:#e2b8ff}
+.kq-som--electro .kq-som-nom{text-shadow:0 0 16px rgba(199,125,255,.8)}
+.kq-som--electro .kq-som-puce i{inset:9px 4px auto;height:16px;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(214,160,255,.75) 3px 4px)}
+.kq-som--mae{--som-a:#ffc56b}
+.kq-som--mae .kq-som-puce i{inset:7px 0 auto;height:8px;background:radial-gradient(circle,#ffc56b 0 2px,rgba(255,197,107,.3) 2.6px,transparent 4px) 0 50%/11px 8px repeat-x}
+.kq-som--feu{--som-a:#5ff073}
+.kq-som--feu .kq-som-nom{color:#5ff073}
+.kq-som--feu .kq-som-puce i{left:auto;width:6px;background:linear-gradient(180deg,#5ff073,#f5d90a 45%,#9a9a9a 75%,#e2e2e2)}
+.kq-som--pokora{--som-a:#ffffff}
+.kq-som--pokora .kq-som-puce i{inset:7px 5px auto;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.95) 0 3px,transparent 3px) 0 0/7px 4px repeat-x}
+.kq-som--silda{--som-a:#b9ccff}
+.kq-som--silda .kq-som-nom{font-family:var(--body,'DM Sans'),sans-serif;font-weight:500;text-transform:lowercase;letter-spacing:-.06em}
+.kq-som--silda .kq-som-puce i{box-shadow:inset 0 0 0 4px #032f7c}
+.kq-som--madelaine{--som-a:#6ce3eb}
+.kq-som--madelaine .kq-som-nom{font-family:var(--body,'DM Sans'),sans-serif;font-weight:500;text-transform:lowercase;letter-spacing:-.05em;color:#6ce3eb}
+.kq-som--madelaine .kq-som-puce i{inset:auto -4px 46% -4px;height:1.5px;background:#6ce3eb;rotate:-24deg}
+.kq-som--stomy{--som-a:#ffab70}
+.kq-som--stomy .kq-som-puce i{background:linear-gradient(#000 0 14%,transparent 14% 86%,#000 86%)}
+.kq-som--instantanes{--som-a:#ffd36b}
+.kq-som--instantanes .kq-som-titre{font-family:"Courier New",ui-monospace,monospace;color:#ffd36b}
+.kq-som--instantanes .kq-som-puce{background:#f4f1ea}
+.kq-som--instantanes .kq-som-puce i{inset:3px 3px 11px;background:linear-gradient(160deg,var(--h,#4a3f30),var(--d,#14100c))}
+.kq-som--conventions{--som-a:#5ce1e6}
+.kq-som--conventions .kq-som-nom{text-shadow:.06em .06em 0 rgba(92,225,230,.85)}
+.kq-som--conventions .kq-som-titre{font-family:"DotGothic16","MS Gothic",monospace;letter-spacing:.03em;color:#5ce1e6}
+.kq-som--conventions .kq-som-puce i{--c:#ff9638;inset:4px;background:linear-gradient(var(--c),var(--c)) 0 0/8px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 8px,linear-gradient(var(--c),var(--c)) 100% 100%/8px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 8px;background-repeat:no-repeat}
+
+/* Trois couvertures de plus avec leur motif (09/12/2026) */
+/* Julien Doré : le clavier du piano jaune */
+.kq-deco--piano{position:absolute;z-index:3;left:var(--kq-pad);right:var(--kq-pad);top:2.4rem;height:16px;background:linear-gradient(90deg,transparent 0 58%,#08090a 58%) 0 0/12px 58% repeat-x,repeating-linear-gradient(90deg,#f5c518 0 11px,#08090a 11px 12px);-webkit-mask-image:linear-gradient(90deg,#000,transparent 80%);mask-image:linear-gradient(90deg,#000,transparent 80%);pointer-events:none}
+/* Feu! Chatterton : une bande qui passe de la couleur au noir et blanc */
+.kq-deco--bascule{position:absolute;z-index:3;top:0;bottom:0;right:0;width:12px;background:linear-gradient(180deg,#5ff073,#f5d90a 45%,#9a9a9a 75%,#e2e2e2);pointer-events:none}
+.kq--feu .kq-une{padding-right:calc(var(--kq-pad) + 14px)}
+.kq--feu .kq-code{right:calc(var(--kq-pad) + 14px)}
+/* Madelaine : l'archet sur les cordes */
+.kq-deco--archet{position:absolute;z-index:3;left:18%;right:18%;top:2.5rem;height:22px;pointer-events:none}
+.kq-deco--archet i:nth-child(1){position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 4px,rgba(108,227,235,.55) 4px 5px)}
+.kq-deco--archet i:nth-child(2){position:absolute;left:-6%;right:-6%;top:50%;height:2px;background:#6ce3eb;rotate:-4deg;box-shadow:0 0 12px rgba(108,227,235,.6)}
+.kq--madelaine .kq-centre{padding-top:2.6rem}
+
+@media (max-width:1000px){
+  .kq-sommaire ol{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .kq-som-tranches{display:none}
+  .kq-som-dernier{order:5;flex-basis:100%}
+  .kq-sommaire .kq-som-item a{grid-template-columns:2rem 38px minmax(0,1fr) auto;column-gap:.75rem}
+  .kq-som-puce{width:38px}
+  .kq-som-item .kq-som-num{font-size:1.25rem}
+}
+
+/* 10/12/2026 : entre 701 et 1000 px, le tampon « Reportage » cachait la fin de « Anna Winkin ».
+   Le nom reste sur une ligne, en haut (le sous-titre ne descend pas sur les visages), à la taille
+   qui tient à gauche du tampon (largeur du nom = 5,72 × la taille ; place libre = 37,7 vw − 144 px). */
+@media (min-width:701px) and (max-width:1000px){
+  .kq--anna .kq-nom{font-size:min(2.6rem,calc(6.59vw - 25.2px));white-space:nowrap}
+}
+
+/* 10/12/2026 (accord de l'utilisateur) : sur la couverture Julien Doré, le titre passait sur son visage
+   (téléphone, tablette, 1024 px). Ses deux photos ont le visage de côtés opposés (à gauche, puis au centre-droit) :
+   seul le bas de l'image est libre. Le bloc titre descend donc juste au-dessus du pied, sur un fondu plus sombre
+   (la veste est blanche). Sur téléphone, la couverture passe en portrait (4/5) : en paysage, elle était trop basse
+   pour tout ce texte (3/5 sous 380 px, où le texte prend plus de lignes). Cadrage à 35 % sur téléphone : le pianiste
+   de la 1re photo sort du cadre au lieu d'être coupé au bord. */
+.kq--julien .kq-centre{align-self:end;padding-top:0;padding-bottom:.9rem}
+.kq--julien .kq-une::before{background:linear-gradient(180deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.4) 14%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 34%,rgba(0,0,0,.62) 52%,rgba(0,0,0,.86) 70%,rgba(0,0,0,.94) 100%)}
+@media (max-width:700px){
+  .kq--julien.kq-paysage .kq-lien{aspect-ratio:4 / 5}
+  .kq--julien .kq-img{object-position:35% 30%}
+}
+@media (max-width:379px){
+  .kq--julien.kq-paysage .kq-lien{aspect-ratio:3 / 5}
+}
+/* Aucun texte sur un visage (11/12/2026) : sur ces couvertures, le nom passait sur le visage de l’artiste.
+   La photo commence plus bas (--kq-haut, en % de la couverture : le haut reste sur le fond de la couverture) et son cadrage vertical
+   est ajusté photo par photo. Valeurs calculées à partir des visages détectés dans chaque photo, vérifiées à 390, 768, 1280 et 1920 px,
+   avec et sans le léger zoom du survol. */
+.kq--stomy{--kq-haut:2%}
+.kq--feu{--kq-haut:4%}.kq--feu .kq-img--2{object-position:50% 0}
+.kq--silda{--kq-haut:8%}.kq--silda .kq-img--1{object-position:50% 0}
+.kq--mae{--kq-haut:9%}.kq--mae .kq-img--2{object-position:50% 0}
+.kq--pokora{--kq-haut:9%}.kq--pokora .kq-img--1{object-position:50% 10%}.kq--pokora .kq-img--2{object-position:50% 0}
+.kq--mika{--kq-haut:14%}.kq--mika .kq-img--2{object-position:50% 0}
+.kq--anna{--kq-haut:22%}.kq--anna .kq-img--1{object-position:50% 25%}
+.kq--madelaine{--kq-haut:29%}.kq--madelaine .kq-img--1{object-position:50% 10%}.kq--madelaine .kq-img--2{object-position:50% 0}
+/* L'accroche n'est pas à côté du code-barres (il est sous elle) : elle prend toute la largeur et tient sur une ligne
+   de plus tôt (entre 701 et 767 px, ses deux lignes faisaient remonter le titre jusqu'au menton). */
+.kq--julien .kq-accroche{margin-right:-70px}

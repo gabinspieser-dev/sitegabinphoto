@@ -30,10 +30,23 @@
   navigation.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
   });
+  // Aperçu de la dernière série sous « Séries » (09/12/2026) : il s'ouvre au survol ou au clavier,
+  // et la touche Échap le ferme sans bouger la souris ni le focus. Il revient quand on quitte puis retrouve le bouton.
+  const series = navigation.querySelector('.mn-series');
+  if (series) {
+    const reset = () => series.classList.remove('mn-apercu-ferme');
+    series.addEventListener('mouseleave', reset);
+    series.addEventListener('focusout', (event) => {
+      if (!(event.relatedTarget instanceof Node && series.contains(event.relatedTarget))) reset();
+    });
+  }
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && open) {
+    if (event.key !== 'Escape') return;
+    if (open) {
       event.preventDefault();
       setOpen(false, true);
+    } else if (series && !phone.matches && (series.matches(':hover') || series.contains(document.activeElement))) {
+      series.classList.add('mn-apercu-ferme');
     }
   });
   document.addEventListener('click', (event) => {

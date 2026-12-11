@@ -25,15 +25,17 @@
     cover.addEventListener('focusin', () => apply(cover));
   });
 
-  /* 3. Au défilement : la couverture qui traverse le milieu de l'écran */
+  /* 3. Au défilement : la couverture qui traverse le milieu de l'écran.
+        Dans le cadre du lien privé (claude.ai), la bande du milieu n'existe qu'avec root: document (voir ambiance.js). */
   if ('IntersectionObserver' in window) {
+    const racineIO = (() => { try { new IntersectionObserver(() => {}, { root: document }); return document; } catch (e) { return null; } })();
     const band = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) { entry.target.classList.remove('kq-actif'); return; }
         apply(entry.target);
         if (touch.matches && !calm()) entry.target.classList.add('kq-actif');
       });
-    }, { rootMargin: '-45% 0px -45% 0px' });
+    }, { root: racineIO, rootMargin: '-45% 0px -45% 0px' });
     covers.forEach((cover) => band.observe(cover));
   }
 

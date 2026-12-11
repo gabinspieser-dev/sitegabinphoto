@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Gabin Spieser · Photographe de concerts",
+  "short_name": "Gabin Spieser",
+  "description": "Gabin Spieser, photographe de concerts et festivals à Châlons-en-Champagne. Reportages live dans le Grand Est et en Belgique, portraits d’artistes.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08090A",
+  "theme_color": "#08090A",
+  "icons": [
+    { "src": "/assets/brand/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/brand/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/brand/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Séries", "short_name": "Séries", "description": "Toutes les séries de photos", "url": "/series/", "icons": [{ "src": "/assets/brand/app-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Tarifs", "short_name": "Tarifs", "description": "Formules et devis", "url": "/tarifs-devis.html", "icons": [{ "src": "/assets/brand/app-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Contact", "short_name": "Contact", "description": "Parlons de votre live", "url": "/contact.html", "icons": [{ "src": "/assets/brand/app-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

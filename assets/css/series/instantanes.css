@@ -82,7 +82,7 @@ html.sc-js:not(.serie-calme) .serie--instantanes .sc-photo.est-vu .photo-open{cl
 
 /* ---------- La règle ---------- */
 .serie--instantanes .inst-fin{text-align:center}
-.serie--instantanes .inst-fin .sc-lede{max-width:15ch;margin-inline:auto;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:clamp(2.4rem,5.6vw,5.2rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase;text-align:center}
+.serie--instantanes .inst-fin .sc-lede{max-width:15ch;margin-inline:auto;font-family:var(--display,'Bebas Neue'),Impact,sans-serif;font-size:clamp(2.4rem,5.6vw,5.2rem);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;text-align:center}
 
 /* ---------- Tablette ---------- */
 @media (max-width:1000px){

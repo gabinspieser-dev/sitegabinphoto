@@ -1,0 +1,16 @@
+# Secrets and local settings: never in the repository (Search Console / Indexing API keys go in a local .env)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+# Logs, backups and temporary files
+*.log
+*.bak
+*.tmp
+*.swp
+# System files (Windows, macOS)
+Thumbs.db
+desktop.ini
+.DS_Store

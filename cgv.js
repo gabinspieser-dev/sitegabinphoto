@@ -1,2 +1,2 @@
 'use strict';
-document.getElementById('print-cgv').addEventListener('click', () => window.print());
+document.getElementById('print-cgv')?.addEventListener('click', () => window.print());

@@ -11,7 +11,7 @@
    1. Réglages et ambiances
    ========================================================= */
 html.amb{
-  --tone:#ff4d32;--on-tone:#08090a;--motion:1;--mx:0;--my:0;--progress:0;
+  --tone:#ff4d32;--on-tone:#08090a;--motion:1;--progress:0;
   --amb-ease:cubic-bezier(.2,.7,.2,1);
   --amb-gutter:clamp(20px,6vw,96px);
   --amb-space:clamp(3.5rem,7vw,6.5rem);
@@ -23,9 +23,14 @@ html.amb{
   --line:rgba(246,242,234,.13);
   --line-strong:rgba(246,242,234,.3);
 }
+/* 10/12/2026 (fluidité) : --motion suit directement la préférence « réduire les animations » (le script ne l'écrit plus sur <html>) */
+@media (prefers-reduced-motion:reduce){html.amb{--motion:0}}
 
 /* Lueur d'ambiance : prend la couleur de la photo la plus visible */
-html.amb body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 88% 6%,color-mix(in srgb,var(--amb-glow) 17%,transparent),transparent 72%),radial-gradient(55% 45% at 2% 98%,color-mix(in srgb,var(--amb-glow) 10%,transparent),transparent 70%);transition:--amb-glow 1.6s ease}
+html.amb body::before,html.amb .amb-lueur{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 88% 6%,color-mix(in srgb,var(--amb-glow) 17%,transparent),transparent 72%),radial-gradient(55% 45% at 2% 98%,color-mix(in srgb,var(--amb-glow) 10%,transparent),transparent 70%);transition:--amb-glow 1.6s ease}
+/* 10/12/2026 (fluidité) : avec le script, la lueur est un vrai élément (.amb-lueur, créé par ambiance.js) ; sa couleur change
+   sans faire recalculer toute la page. Le pseudo-élément reste pour les pages sans script et celles qui ont leur propre teinte. */
+html.amb body.amb-avec-lueur::before{content:none}
 html.amb body{font-size:1.0625rem;line-height:1.6}
 
 /* Barre de lecture */
@@ -38,14 +43,137 @@ html.amb body{font-size:1.0625rem;line-height:1.6}
 html.amb .site-header{display:flex;align-items:center;justify-content:space-between;gap:2rem;min-height:0;height:auto;padding:1.1rem var(--amb-gutter);background:transparent;border:0;position:relative;z-index:20;color:var(--text)}
 /* Logo un peu plus discret (la charte demande 250 px minimum : à valider) */
 html.amb .site-header .brand{flex-shrink:0;width:210px;max-width:100%;margin:0}
-html.amb .site-header .main-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.2rem 0;font-family:var(--body);font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-html.amb .site-header .main-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--text);text-decoration:none;white-space:nowrap;box-shadow:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .85em)/0 1px no-repeat;transition:background-size .35s var(--amb-ease),opacity .3s ease}
-html.amb .site-header .main-nav a+a{margin-left:1.5rem}
-html.amb .site-header .main-nav a+a::before{content:"/";position:absolute;left:-1rem;opacity:.4;pointer-events:none}
-html.amb .site-header .main-nav a:is(:hover,:focus-visible){color:var(--text);background-size:100% 1px}
-html.amb .site-header .main-nav a[aria-current="page"]{color:var(--text);opacity:.7;box-shadow:none;background-size:100% 1px}
-html.amb .site-header .main-nav .social-jump span{color:var(--tone);font-size:1rem;transition:transform .35s var(--amb-ease)}
-html.amb .site-header .main-nav .social-jump:hover span{transform:translateX(4px)}
+/* Menu (09/12/2026) : Séries mis en avant, quatre pages qui ont chacune leur geste, trois réseaux.
+   Au-dessus de 1199 px : une seule ligne. En dessous : le bouton « Menu » ouvre un panneau en trois parties (plus bas). */
+html.amb .site-header .mn{--mn-signal:#ff4d32;--mn-ambre:#ff9638;--mn-nuit:#08090a;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:0 1.35rem;font-family:var(--body);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+html.amb .site-header .mn :where(a){position:relative;margin:0;padding:0;border:0;box-shadow:none;background:none;color:var(--text);text-decoration:none;white-space:nowrap}
+html.amb .site-header .mn a::before{content:none}
+/* Les anciennes feuilles des pages stylent « .header nav span » (exposant rouge, caché sous 520 px) : on repart de zéro, sans prendre le pas sur les règles du menu */
+html.amb .site-header .mn :where(span){display:inline;padding:0;font-size:inherit;color:inherit;vertical-align:baseline}
+html.amb .site-header .mn :is(ul,p){list-style:none;margin:0;padding:0}
+html.amb .site-header .mn-bloc{display:flex;align-items:center;min-width:0}
+html.amb .site-header :is(.mn-etiquette,.mn-sr){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+html.amb .site-header .mn-page-sous{display:none}
+html.amb .site-header .mn a:focus-visible{outline:2px solid var(--mn-ambre);outline-offset:3px}
+
+/* Séries : le bouton qu'on a envie d'ouvrir. Une planche de trois cadres qui s'ouvre en éventail, le rouge qui monte. */
+html.amb .site-header .mn-series{position:relative}
+html.amb .site-header .mn-series-lien{display:inline-flex;align-items:center;min-height:44px;transition:color .35s var(--amb-ease)}
+html.amb .site-header .mn-series-lien::after{position:absolute;inset:0;z-index:-1;background:var(--mn-signal);transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s var(--amb-ease)}
+html.amb .site-header .mn-series-lien[aria-current="page"]::after{transform:scaleY(.1)}
+html.amb .site-header .mn-nouveau{display:inline-flex;align-items:center;gap:.3rem;padding:.26rem .45rem .22rem;border:1px solid var(--mn-ambre);color:var(--mn-ambre);font-size:.64rem;font-weight:700;letter-spacing:.1em;line-height:1;transition:color .35s,background-color .35s,border-color .35s}
+html.amb .site-header .mn-nouveau::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+html.amb .site-header .mn-planche{position:relative;display:block;flex:none;width:24px;height:20px}
+html.amb .site-header .mn-planche i{position:absolute;left:0;top:0;width:14px;height:11px;border:1.5px solid currentColor;border-radius:2px;background:var(--mn-nuit);transform-origin:50% 130%;transition:transform .45s var(--amb-ease),border-color .35s}
+/* Au repos, trois cadres posés droit (une bordure tournée paraît crénelée sur un écran ordinaire) ; ils ne pivotent que pendant le geste */
+html.amb .site-header .mn-planche i:nth-child(1){border-color:rgba(246,242,234,.5)}
+html.amb .site-header .mn-planche i:nth-child(2){left:4px;top:4px;border-color:rgba(246,242,234,.75)}
+html.amb .site-header .mn-planche i:nth-child(3){left:8px;top:8px;border-color:var(--mn-signal)}
+html.amb .site-header .mn-series-lien:focus-visible{color:var(--mn-nuit)}
+html.amb .site-header .mn-series-lien:focus-visible::after{transform:none}
+html.amb .site-header .mn-series-lien:focus-visible :is(.mn-fleche){color:var(--mn-nuit);transform:translateX(4px)}
+html.amb .site-header .mn-series-lien:focus-visible .mn-nouveau{background:var(--mn-nuit);border-color:var(--mn-nuit)}
+html.amb .site-header .mn-series-lien:focus-visible .mn-planche i{background:transparent}
+html.amb .site-header .mn-series-lien:focus-visible .mn-planche i:nth-child(1){transform:translate(-2px,5px) rotate(-24deg);border-color:var(--mn-nuit)}
+html.amb .site-header .mn-series-lien:focus-visible .mn-planche i:nth-child(2){transform:translate(0,-1px) rotate(-4deg);border-color:var(--mn-nuit)}
+html.amb .site-header .mn-series-lien:focus-visible .mn-planche i:nth-child(3){transform:translate(2px,-6px) rotate(14deg);border-color:var(--mn-nuit)}
+@media (hover:hover){
+  html.amb .site-header .mn-series-lien:hover{color:var(--mn-nuit)}
+  html.amb .site-header .mn-series-lien:hover::after{transform:none}
+  html.amb .site-header .mn-series-lien:hover .mn-nouveau{background:var(--mn-nuit);border-color:var(--mn-nuit)}
+  html.amb .site-header .mn-series-lien:hover .mn-planche i{background:transparent}
+  html.amb .site-header .mn-series-lien:hover .mn-planche i:nth-child(1){transform:translate(-2px,5px) rotate(-24deg);border-color:var(--mn-nuit)}
+  html.amb .site-header .mn-series-lien:hover .mn-planche i:nth-child(2){transform:translate(0,-1px) rotate(-4deg);border-color:var(--mn-nuit)}
+  html.amb .site-header .mn-series-lien:hover .mn-planche i:nth-child(3){transform:translate(2px,-6px) rotate(14deg);border-color:var(--mn-nuit)}
+}
+/* La dernière série : un aperçu sous le bouton (souris ou clavier). La photo ne se charge qu'à l'ouverture. */
+html.amb .site-header .mn-apercu{display:none}
+html.amb .site-header .mn-une{display:block;white-space:normal;text-transform:none;letter-spacing:0;background:var(--mn-nuit);border:1px solid var(--line-strong);border-top:2px solid var(--mn-signal);transition:border-color .35s}
+html.amb .site-header .mn-une-photo{display:block;aspect-ratio:16/9;overflow:hidden;background:#151618}
+html.amb .site-header .mn-une-photo img{display:block;width:100%;height:100%;object-fit:cover}
+html.amb .site-header .mn-une-texte{display:grid;gap:.3rem;padding:.85rem 1rem 1rem}
+html.amb .site-header .mn-une-kicker{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mn-ambre)}
+html.amb .site-header .mn-une-titre{font-family:var(--display);font-size:1.9rem;font-weight:400;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
+html.amb .site-header .mn-une-info{font-size:.8rem;line-height:1.45;color:rgba(246,242,234,.72)}
+html.amb .site-header .mn-une-cta{margin-top:.3rem;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mn-signal)}
+html.amb .site-header .mn-une-cta span{display:inline-block;transition:transform .35s var(--amb-ease)}
+html.amb .site-header .mn-une:focus-visible{border-color:var(--mn-signal)}
+html.amb .site-header .mn-une:focus-visible .mn-une-cta span{transform:translateX(4px)}
+@media (hover:hover){
+  html.amb .site-header .mn-une:hover{border-color:var(--mn-signal)}
+  html.amb .site-header .mn-une:hover .mn-une-cta span{transform:translateX(4px)}
+}
+@media (min-width:1200px){
+  html.amb .site-header .mn-apercu{position:absolute;top:100%;left:0;z-index:40;width:320px;padding-top:.6rem}
+  html.amb .site-header .mn-series:has(:focus-visible):not(.mn-apercu-ferme) .mn-apercu{display:block}
+}
+@media (min-width:1200px) and (hover:hover){
+  html.amb .site-header .mn-series:hover:not(.mn-apercu-ferme) .mn-apercu{display:block;animation:mn-apercu .3s var(--amb-ease) backwards}
+}
+@keyframes mn-apercu{from{opacity:0;transform:translateY(-6px)}}
+
+/* Les quatre pages : un pictogramme chacune, et un geste qui raconte la page */
+html.amb .site-header .mn-pages{display:flex;align-items:center;gap:1.15rem}
+html.amb .site-header .mn-page{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+html.amb .site-header .mn-ic{display:block;flex:none;width:20px;height:20px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:color .35s}
+html.amb .site-header .mn-page-texte{display:block}
+html.amb .site-header .mn-page-nom{display:block;padding:.2rem 0;background:linear-gradient(var(--mn-signal),var(--mn-signal)) 0 100%/0 1px no-repeat;transition:background-size .35s var(--amb-ease)}
+html.amb .site-header .mn-page[aria-current="page"] .mn-page-nom{background-size:100% 1px}
+html.amb .site-header .mn-page[aria-current="page"] .mn-ic{color:var(--mn-signal)}
+/* Mon histoire : une page du livre se tourne */
+html.amb .site-header .mn-feuille{fill:var(--mn-nuit);transform-box:view-box;transform-origin:10px 10px;transition:transform .6s var(--amb-ease),stroke .35s}
+/* Tarifs : le talon du billet se détache */
+html.amb .site-header .mn-perfo{stroke-width:1.6}
+html.amb .site-header .mn-talon{transform-box:view-box;transform-origin:12.5px 15px;transition:transform .45s var(--amb-ease)}
+html.amb .site-header .mn-etoile{fill:currentColor;stroke:none;transition:fill .35s}
+/* Contact : les trois points s'allument l'un après l'autre, comme quelqu'un qui écrit */
+html.amb .site-header .mn-point{fill:currentColor;stroke:none;opacity:.35;transition:opacity .2s,fill .2s}
+html.amb .site-header .mn-point:nth-of-type(2){transition-delay:.12s}
+html.amb .site-header .mn-point:nth-of-type(3){transition-delay:.24s}
+/* Soutiens : la flamme du briquet levé s'allume, comme dans la fosse */
+html.amb .site-header .mn-flamme{transform-box:view-box;transform-origin:10px 8.8px;transform:scale(.72);transition:transform .45s var(--amb-ease),fill .35s,stroke .35s}
+html.amb .site-header .mn-eclat{opacity:0;stroke:var(--mn-ambre);transition:opacity .3s .15s}
+/* Le geste : au survol, au clavier, et en permanence pour la page où l'on se trouve */
+html.amb .site-header .mn-page--histoire:is([aria-current="page"],:focus-visible) .mn-feuille{transform:scaleX(-1);stroke:var(--mn-ambre)}
+html.amb .site-header .mn-page--tarifs:is([aria-current="page"],:focus-visible) .mn-talon{transform:translate(1.3px,.5px) rotate(16deg)}
+html.amb .site-header .mn-page--tarifs:is([aria-current="page"],:focus-visible) .mn-etoile{fill:var(--mn-ambre)}
+html.amb .site-header .mn-page--contact:is([aria-current="page"],:focus-visible) .mn-point{opacity:1;fill:var(--mn-ambre)}
+html.amb .site-header .mn-page--soutiens:is([aria-current="page"],:focus-visible) .mn-flamme{transform:none;fill:var(--mn-ambre);stroke:var(--mn-ambre)}
+html.amb .site-header .mn-page--soutiens:is([aria-current="page"],:focus-visible) .mn-eclat{opacity:1}
+html.amb .site-header .mn-page:focus-visible .mn-page-nom{background-size:100% 1px}
+@media (hover:hover){
+  html.amb .site-header .mn-page:hover .mn-page-nom{background-size:100% 1px}
+  html.amb .site-header .mn-page--histoire:hover .mn-feuille{transform:scaleX(-1);stroke:var(--mn-ambre)}
+  html.amb .site-header .mn-page--tarifs:hover .mn-talon{transform:translate(1.3px,.5px) rotate(16deg)}
+  html.amb .site-header .mn-page--tarifs:hover .mn-etoile{fill:var(--mn-ambre)}
+  html.amb .site-header .mn-page--contact:hover .mn-point{opacity:1;fill:var(--mn-ambre)}
+  html.amb .site-header .mn-page--soutiens:hover .mn-flamme{transform:none;fill:var(--mn-ambre);stroke:var(--mn-ambre)}
+  html.amb .site-header .mn-page--soutiens:hover .mn-eclat{opacity:1}
+}
+
+/* Les réseaux : les trois logos redessinés avec la charte (trait blanc scène, un détail rouge signal) */
+html.amb .site-header .mn-bloc--reseaux{padding-left:1.1rem;border-left:1px solid var(--line-strong)}
+html.amb .site-header .mn-reseaux{display:flex;gap:.1rem}
+html.amb .site-header .mn-rs{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px}
+html.amb .site-header .mn-rs::after{content:"";position:absolute;left:50%;bottom:5px;width:14px;height:2px;margin-left:-7px;background:var(--mn-signal);transform:scaleX(0);transition:transform .35s var(--amb-ease)}
+html.amb .site-header .mn-rs-ic{display:block;flex:none;width:20px;height:20px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--amb-ease)}
+html.amb .site-header .mn-rs-signal{stroke:var(--mn-signal);transition:stroke .35s,fill .35s}
+html.amb .site-header circle.mn-rs-signal{fill:var(--mn-signal);stroke:none}
+html.amb .site-header .mn-rs-nom{display:none}
+html.amb .site-header .mn-rs:focus-visible::after{transform:none}
+html.amb .site-header .mn-rs:focus-visible .mn-rs-ic{transform:translateY(-2px)}
+@media (hover:hover){
+  html.amb .site-header .mn-rs:hover::after{transform:none}
+  html.amb .site-header .mn-rs:hover .mn-rs-ic{transform:translateY(-2px)}
+  html.amb .site-header .mn-rs:hover .mn-rs-signal{stroke:var(--mn-ambre)}
+  html.amb .site-header .mn-rs:hover circle.mn-rs-signal{fill:var(--mn-ambre)}
+}
+/* Entre 1200 et 1439 px, la ligne est plus serrée : le logo et les espaces se resserrent */
+@media (min-width:1200px) and (max-width:1439px){
+  html.amb .site-header .brand{width:180px}
+  html.amb .site-header .mn{gap:0 1.05rem;letter-spacing:.1em}
+  html.amb .site-header .mn-pages{gap:.95rem}
+}
 
 /* Page d'accueil : le menu se pose sur la photo */
 @media (min-width:901px){
@@ -62,29 +190,105 @@ html.amb .nav-toggle-icon::before{top:2px}
 html.amb .nav-toggle-icon::after{top:10px}
 html.amb .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before{top:6px;transform:rotate(45deg)}
 html.amb .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after{top:6px;transform:rotate(-45deg)}
-@media (max-width:650px){
-  html.amb .site-header.nav-enhanced{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;padding:.8rem var(--amb-gutter)}
-  html.amb .site-header.nav-enhanced .brand{width:min(180px,100%)}
-  html.amb .site-header.nav-enhanced .nav-toggle{min-height:48px;padding-inline:.6rem;margin-right:-.6rem}
-  html.amb .site-header.nav-enhanced .main-nav{display:grid;grid-column:1 / -1;grid-template-columns:1fr;gap:0;width:100%;margin-top:1.1rem;padding:.4rem 0 1rem;border-top:1px solid var(--line);font-size:.8rem;letter-spacing:.16em}
-  html.amb .site-header.nav-enhanced .main-nav[hidden]{display:none}
-  html.amb .site-header.nav-enhanced .main-nav a{margin-left:0;min-height:52px;border-bottom:1px solid var(--line);background:none}
-  html.amb .site-header.nav-enhanced .main-nav a::before{content:none}
-  html.amb .site-header.nav-enhanced .main-nav a[aria-current="page"]{opacity:.6}
-}
-
-/* Menu sans retour à la ligne (25/11/2026).
-   Au-dessus de 1199 px : une seule ligne, toujours. En dessous (portables zoomés à 125-150 %, tablettes),
-   le bouton « Menu » ouvre la liste, comme sur téléphone, au lieu de couper la ligne en deux. */
-html.amb .site-header .main-nav{flex-wrap:nowrap}
-@media (min-width:651px) and (max-width:1199px){
+/* Menu compact (bouton « Menu ») jusqu'à 1199 px (09/12/2026) : un panneau en trois parties.
+   1. Séries et la dernière série parue ; 2. les quatre pages en tuiles ; 3. les trois réseaux.
+   À l'ouverture, chaque pictogramme fait son geste une fois (pas de survol simulé au doigt). */
+@media (max-width:1199px){
   html.amb .site-header.nav-enhanced{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 1rem}
   html.amb .site-header.nav-enhanced .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
-  html.amb .site-header.nav-enhanced .main-nav{display:grid;grid-column:1 / -1;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem;width:100%;margin-top:1rem;padding:.4rem 0 1rem;border-top:1px solid var(--line);font-size:.8rem;letter-spacing:.16em}
-  html.amb .site-header.nav-enhanced .main-nav[hidden]{display:none}
-  html.amb .site-header.nav-enhanced .main-nav a{margin-left:0;min-height:52px;border-bottom:1px solid var(--line);background:none}
-  html.amb .site-header.nav-enhanced .main-nav a::before{content:none}
-  html.amb body.page-home .site-header.nav-enhanced .main-nav:not([hidden]){background:rgba(5,5,5,.94);margin-inline:calc(-1 * var(--amb-gutter));padding-inline:var(--amb-gutter);width:auto}
+  html.amb .site-header.nav-enhanced .mn{display:grid;grid-column:1 / -1;grid-template-columns:minmax(0,1fr);align-items:start;gap:1.5rem;width:auto;margin:.9rem calc(-1 * var(--amb-gutter)) 0;padding:1.3rem var(--amb-gutter) 1.7rem;border-top:1px solid var(--line);background:rgba(8,9,10,.97);font-size:.78rem;letter-spacing:.14em}
+  html.amb .site-header.nav-enhanced .mn[hidden]{display:none}
+  html.amb .site-header.nav-enhanced .mn a{white-space:normal}
+  html.amb .site-header.nav-enhanced .mn-bloc{display:block}
+  html.amb .site-header.nav-enhanced .mn-etiquette{position:static;display:flex;align-items:center;gap:.6rem;width:auto;height:auto;margin:0 0 .75rem;overflow:visible;clip:auto;clip-path:none;font-size:.62rem;font-weight:700;letter-spacing:.2em;color:rgba(246,242,234,.6)}
+  html.amb .site-header.nav-enhanced .mn-etiquette::before{content:"";width:18px;height:1px;background:var(--mn-signal)}
+  /* 1. Séries */
+  html.amb .site-header.nav-enhanced .mn-series{display:grid;gap:.6rem}
+  html.amb .site-header.nav-enhanced .mn-planche{width:30px;height:25px}
+  html.amb .site-header.nav-enhanced .mn-planche i{width:18px;height:14px}
+  html.amb .site-header.nav-enhanced .mn-planche i:nth-child(2){left:5px;top:5px}
+  html.amb .site-header.nav-enhanced .mn-planche i:nth-child(3){left:10px;top:10px}
+  html.amb .site-header.nav-enhanced .mn-apercu{display:block}
+  html.amb .site-header.nav-enhanced .mn-une{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+  html.amb .site-header.nav-enhanced .mn-une-photo{aspect-ratio:auto;height:100%;min-height:104px}
+  html.amb .site-header.nav-enhanced .mn-une-texte{align-content:center;gap:.25rem;padding:.75rem .9rem}
+  html.amb .site-header.nav-enhanced .mn-une-titre{font-size:1.6rem}
+  html.amb .site-header.nav-enhanced .mn-une-info{font-size:.76rem}
+  /* 2. Les pages, en tuiles */
+  html.amb .site-header.nav-enhanced .mn-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  html.amb .site-header.nav-enhanced .mn-pages li{display:flex}
+  html.amb .site-header.nav-enhanced .mn-page{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.85rem;width:100%;min-height:72px;padding:.85rem .95rem;border:1px solid var(--line);transition:border-color .3s,background-color .3s}
+  html.amb .site-header.nav-enhanced .mn-ic{width:28px;height:28px;stroke-width:1.6}
+  html.amb .site-header.nav-enhanced .mn-page-texte{display:grid;gap:.3rem;min-width:0}
+  html.amb .site-header.nav-enhanced .mn-page-nom{padding:0;background:none;line-height:1.25}
+  html.amb .site-header.nav-enhanced .mn-page-sous{display:block;font-size:.74rem;font-weight:400;line-height:1.35;letter-spacing:.01em;text-transform:none;color:rgba(246,242,234,.68)}
+  html.amb .site-header.nav-enhanced .mn-page[aria-current="page"]{border-color:var(--mn-signal)}
+  html.amb .site-header.nav-enhanced .mn-page:active{border-color:var(--mn-signal);background:rgba(255,77,50,.08)}
+  /* 3. Les réseaux */
+  html.amb .site-header.nav-enhanced .mn-bloc--reseaux{padding-left:0;border-left:0}
+  html.amb .site-header.nav-enhanced .mn-reseaux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  html.amb .site-header.nav-enhanced .mn-rs{width:auto;height:auto;min-height:54px;gap:.6rem;padding:.6rem;border:1px solid var(--line);transition:border-color .3s,background-color .3s}
+  html.amb .site-header.nav-enhanced .mn-rs::after{bottom:-1px}
+  html.amb .site-header.nav-enhanced .mn-rs-nom{display:inline;font-size:.68rem;letter-spacing:.12em}
+  html.amb .site-header.nav-enhanced .mn-rs:active{border-color:var(--mn-signal);background:rgba(255,77,50,.08)}
+}
+@media (min-width:651px) and (max-width:1199px){
+  html.amb .site-header.nav-enhanced .mn{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:1.6rem 2rem}
+  html.amb .site-header.nav-enhanced .mn-bloc--series{grid-row:span 2}
+  html.amb .site-header.nav-enhanced .mn-une{grid-template-columns:minmax(0,1fr)}
+  html.amb .site-header.nav-enhanced .mn-une-photo{aspect-ratio:16/9;height:auto;min-height:0}
+  html.amb .site-header.nav-enhanced .mn-une-titre{font-size:1.9rem}
+}
+/* Le logo a la même place avant et après menu.js : au premier chargement, l'en-tête peut s'afficher avant le script,
+   et le logo ne doit pas sauter quand le menu se replie (CLS, 11/12/2026) */
+@media (max-width:650px){
+  html.amb .site-header{padding:.8rem var(--amb-gutter)}
+  html.amb .site-header .brand{width:min(180px,100%)}
+  html.amb .site-header.nav-enhanced .nav-toggle{min-height:48px;padding-inline:.6rem;margin-right:-.6rem}
+}
+@media (max-width:520px){
+  html.amb .site-header.nav-enhanced .mn{gap:1.3rem;padding-bottom:1.4rem}
+  html.amb .site-header.nav-enhanced .mn-page{grid-template-columns:minmax(0,1fr);align-content:start;gap:.55rem;min-height:0;padding:.8rem}
+  html.amb .site-header.nav-enhanced .mn-ic{width:26px;height:26px}
+  html.amb .site-header.nav-enhanced .mn-rs{flex-direction:column;gap:.35rem;min-height:64px}
+  html.amb .site-header.nav-enhanced .mn-rs-nom{font-size:.62rem;letter-spacing:.1em}
+}
+/* Sans JavaScript (pas de bouton « Menu ») : le menu reste ouvert et passe à la ligne au lieu de déborder */
+@media (max-width:1199px){
+  html.amb .site-header:not(.nav-enhanced){flex-wrap:wrap;row-gap:.6rem}
+  html.amb .site-header:not(.nav-enhanced) .brand{align-self:flex-start}
+  html.amb .site-header:not(.nav-enhanced) .mn{flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:.4rem 1.35rem}
+  html.amb .site-header:not(.nav-enhanced) :is(.mn-pages,.mn-bloc){flex-wrap:wrap;gap:0 1.1rem}
+  html.amb .site-header:not(.nav-enhanced) .mn-bloc--reseaux{padding-left:0;border-left:0}
+}
+/* À l'ouverture : les trois parties arrivent, puis chaque pictogramme fait son geste une fois */
+@media (max-width:1199px) and (prefers-reduced-motion:no-preference){
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-bloc{animation:mn-entree .45s var(--amb-ease) backwards}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-bloc--pages{animation-delay:.07s}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-bloc--reseaux{animation-delay:.14s}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-planche i:nth-child(1){animation:mn-eventail-1 1s .3s var(--amb-ease)}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-planche i:nth-child(2){animation:mn-eventail-2 1s .3s var(--amb-ease)}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--histoire:not([aria-current]) .mn-feuille{animation:mn-feuille 1.1s .45s var(--amb-ease)}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--tarifs:not([aria-current]) .mn-talon{animation:mn-talon .9s .6s var(--amb-ease)}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--contact:not([aria-current]) .mn-point{animation:mn-point .9s .75s ease}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--contact:not([aria-current]) .mn-point:nth-of-type(2){animation-delay:.87s}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--contact:not([aria-current]) .mn-point:nth-of-type(3){animation-delay:.99s}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--soutiens:not([aria-current]) .mn-flamme{animation:mn-flamme 1s .9s var(--amb-ease)}
+  html.amb .site-header.nav-enhanced .mn:not([hidden]) .mn-page--soutiens:not([aria-current]) .mn-eclat{animation:mn-eclat 1s .9s ease}
+}
+@keyframes mn-entree{from{opacity:0;transform:translateY(8px)}}
+@keyframes mn-eventail-1{45%{transform:translate(-2px,5px) rotate(-24deg)}}
+@keyframes mn-eventail-2{45%{transform:translate(0,-1px) rotate(-4deg)}}
+@keyframes mn-feuille{40%,62%{transform:scaleX(-1);stroke:#ff9638}}
+@keyframes mn-talon{45%,60%{transform:translate(1.3px,.5px) rotate(16deg)}}
+@keyframes mn-point{35%,65%{opacity:1;fill:#ff9638}}
+@keyframes mn-flamme{40%,65%{transform:none;fill:#ff9638;stroke:#ff9638}}
+@keyframes mn-eclat{40%,65%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  html.amb .site-header .mn *,html.amb .site-header .mn *::after{animation:none!important;transition:none!important}
+  html.amb .site-header .mn-planche i,html.amb .site-header .mn-talon,html.amb .site-header .mn-feuille,html.amb .site-header .mn-rs-ic,html.amb .site-header .mn-une-cta span{transform:none!important}
+  html.amb .site-header .mn-planche i:nth-child(1){transform:rotate(-9deg) translate(-2px,1px)!important}
+  html.amb .site-header .mn-planche i:nth-child(2){transform:rotate(7deg) translate(2px,0)!important}
 }
 
 /* =========================================================
@@ -134,7 +338,6 @@ html.amb .cookie-preferences-link:hover{color:var(--tone)}
   html.amb .cookie-action{min-width:0;padding-inline:.8rem}
 }
 
-
 /* =========================================================
    6. Mise en page aérée, comme la maquette
    ========================================================= */
@@ -166,16 +369,12 @@ html.amb .social-stage{padding-block:var(--amb-space)}
     html.amb .home-mosaique img{transition:opacity .35s ease,filter .35s ease,transform .5s ease}
     html.amb .home-mosaique:hover>.live-photo:not(:hover) img{opacity:.55;filter:saturate(.6)}
   }
-  html.amb .portfolio-masonry{column-gap:clamp(1.25rem,2.4vw,2.25rem)}
-  html.amb .portfolio-masonry .live-photo{margin-bottom:clamp(1.25rem,2.4vw,2.25rem)}
 }
 html.amb .selection-finale{margin-top:clamp(4rem,8vw,7rem)}
 @media (min-width:901px){
-  html.amb .portfolio-masonry{columns:4}
   html.amb .editorial-gallery{max-width:920px}
   html.amb .editorial-gallery-single{max-width:min(100%,500px)}
 }
-@media (min-width:901px) and (max-width:1250px){html.amb .portfolio-masonry{columns:3}}
 
 /* Échelle de titres commune (les règles propres aux pages restent en dessous en cas de souci) */
 html.amb .live-site .live-hero h1{font-size:var(--amb-h1-hero)}
@@ -208,50 +407,19 @@ html.amb .amb-has-index:not(.live-section)>.amb-index{right:var(--amb-gutter)}
 /* =========================================================
    7. Ouverture immersive (page d'accueil)
    ========================================================= */
-html.amb .hero-artline .amb-line{display:block}
 @keyframes amb-rise{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
-html.amb .live-hero-copy>.live-kicker,html.amb .live-hero .hero-seo-line,html.amb .live-hero .amb-line,html.amb .live-hero-intro,html.amb .live-hero-copy>.live-button{animation:amb-rise 1s var(--amb-ease) both}
+html.amb .live-hero .hero-seo-line{animation:amb-rise 1s var(--amb-ease) both}
 html.amb .live-hero .hero-seo-line{animation-delay:.08s}
-html.amb .live-hero .amb-line{animation-duration:1.1s;animation-delay:.16s}
-html.amb .live-hero .amb-line--offset{animation-delay:.3s}
-html.amb .live-hero-intro{animation-delay:.45s}
-html.amb .live-hero-copy>.live-button{animation-delay:.58s}
 @media (min-width:901px){
-  html.amb .live-hero{--text:#f6f2ea;--muted:rgba(246,242,234,.78);--line-strong:rgba(246,242,234,.4);--on-tone:#08090a;margin:0;min-height:100svh;overflow:hidden;color:var(--text);background:#08090a}
-  html.amb .live-hero-picture{position:absolute;inset:0;z-index:0;display:block;overflow:hidden}
-  html.amb .live-hero-image{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 42%}
-  html.amb .live-hero::after{background:linear-gradient(to top,rgba(8,9,10,.86),rgba(8,9,10,.4) 40%,rgba(8,9,10,0) 72%),linear-gradient(90deg,rgba(8,9,10,.62),rgba(8,9,10,0) 62%),linear-gradient(to bottom,rgba(8,9,10,.55),rgba(8,9,10,0) 22%)}
-  html.amb .live-hero-copy{position:relative;z-index:1;align-self:end;max-width:none;padding:8rem var(--amb-gutter) clamp(4.5rem,11vh,7.5rem)}
-  html.amb .hero-artline .amb-line--offset{margin-left:clamp(1.5rem,8vw,9rem)}
+  html.amb .live-hero{--text:#f6f2ea;--muted:rgba(246,242,234,.78);--line-strong:rgba(246,242,234,.4);--on-tone:#08090a;margin:0;min-height:100svh;overflow:hidden;color:var(--text);}
 }
-.amb-deco{position:absolute;z-index:1;pointer-events:none;transform:translate3d(calc(var(--mx) * var(--depth,12) * var(--motion) * 1px),calc(var(--my) * var(--depth,12) * var(--motion) * 1px),0);transition:transform .7s var(--amb-ease)}
-.amb-deco--ring{top:16%;right:15%;width:clamp(160px,22vw,340px);aspect-ratio:1;border:1px solid var(--tone);border-radius:50%;opacity:.55}
-.amb-deco--line{top:33%;right:37%;width:clamp(80px,12vw,180px);height:1px;background:#f6f2ea;opacity:.35}
-.amb-scroll{position:absolute;right:var(--amb-gutter);bottom:1.8rem;z-index:2;display:flex;align-items:center;gap:.8rem;min-height:44px;color:#f6f2ea;text-decoration:none;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
 /* L'invitation à défiler se dessine trois fois puis reste immobile (pas d'animation permanente) */
-.amb-scroll::after{content:"";width:1px;height:42px;background:currentColor;transform-origin:50% 0;animation:amb-cue 2.4s var(--amb-ease) 1.2s 3 backwards}
-@keyframes amb-cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:.35}}
 
 /* Image d'ouverture vivante.
    Souris : profondeur (l'image glisse à l'opposé du curseur), zoom mesuré, lumière qui suit, décor qui répond.
    Doigt : la photo s'installe en douceur à l'affichage, puis une lumière s'allume là où l'on touche. */
-html.amb .live-hero{--hx:0;--hy:0}
+
 @keyframes amb-settle{from{transform:scale(1.07);filter:brightness(.72) saturate(.85)}}
-html.amb .live-hero-image{--hs:1.02;transform:translate3d(calc(var(--hx) * -14px * var(--motion)),calc(var(--hy) * -9px * var(--motion)),0) scale(var(--hs));transition:transform 1.3s var(--amb-ease),filter .9s var(--amb-ease);animation:amb-settle 2.2s var(--amb-ease) backwards}
-html.amb .live-hero.is-engaged .live-hero-image{--hs:1.06;filter:brightness(1.08) contrast(1.05) saturate(1.06)}
-.amb-hero-light{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at calc(50% + var(--hx) * 50%) calc(50% + var(--hy) * 50%),color-mix(in srgb,var(--tone) 34%,transparent),transparent 42%);mix-blend-mode:screen;transition:opacity .9s var(--amb-ease)}
-html.amb .live-hero.is-engaged .amb-hero-light{opacity:.7}
-html.amb .live-hero .amb-deco{transition:transform .7s var(--amb-ease),opacity .8s ease,scale 1s var(--amb-ease)}
-html.amb .live-hero.is-engaged .amb-deco--ring{opacity:.9;scale:1.08}
-html.amb .live-hero.is-engaged .amb-deco--line{opacity:.65;scale:1.35 1}
-@keyframes amb-touch{0%{opacity:0}22%{opacity:.9}100%{opacity:0}}
-@keyframes amb-press{0%{transform:scale(var(--hs))}28%{transform:scale(calc(var(--hs) + .035))}100%{transform:scale(var(--hs))}}
-html.amb .live-hero.is-touched .amb-hero-light{background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),color-mix(in srgb,var(--tone) 45%,transparent),transparent 48%);animation:amb-touch 1.1s var(--amb-ease) both}
-html.amb .live-hero.is-touched .live-hero-image{animation:amb-press 1.1s var(--amb-ease)}
-@media (max-width:900px){
-  html.amb .live-hero-picture{position:relative;overflow:hidden}
-  html.amb .live-hero-image{--hs:1}
-}
 
 /* =========================================================
    8. Photos : zoom, lumière, filet de couleur, légende
@@ -341,15 +509,17 @@ html.amb .related-services>a:is(:hover,:focus-visible)::after{transform:translat
 /* =========================================================
    9. Apparitions au défilement (posées par ambiance.js)
    ========================================================= */
-html.amb-js .amb-reveal{opacity:0;transform:translate3d(0,calc(30px * var(--motion)),0);transition:opacity .9s ease var(--delay,0s),transform 1.1s var(--amb-ease) var(--delay,0s)}
-html.amb-js .amb-reveal.is-visible{opacity:1;transform:none}
+/* 10/12/2026 (fluidité) : le texte est masqué d'un coup (aucune animation de disparition au chargement, invisible et coûteuse) ;
+   l'animation ne joue qu'à l'apparition. */
+html.amb-js .amb-reveal{opacity:0;transform:translate3d(0,calc(30px * var(--motion)),0)}
+html.amb-js .amb-reveal.is-visible{opacity:1;transform:none;transition:opacity .9s ease var(--delay,0s),transform 1.1s var(--amb-ease) var(--delay,0s)}
 
 /* =========================================================
    10. Tablette et téléphone
    ========================================================= */
 /* Tablette et téléphone : pas de numéros géants par-dessus les titres (moins de surcouches) */
 @media (max-width:900px){
-  .amb-deco,.amb-scroll,.amb-index{display:none}
+  .amb-index{display:none}
 }
 @media (max-width:650px){
   html.amb{
@@ -366,38 +536,14 @@ html.amb-js .amb-reveal.is-visible{opacity:1;transform:none}
    ========================================================= */
 /* Galeries en bande : la photo suit le doigt, la suivante dépasse pour inviter au geste */
 @media (max-width:600px){
-  html.amb :is(.home-mosaique,.editorial-gallery:not(.editorial-gallery-single)){display:flex;align-items:flex-start;gap:12px;columns:auto;margin-inline:calc(-1 * var(--amb-gutter));padding:0 var(--amb-gutter) 2px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--amb-gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html.amb :is(.home-mosaique,.editorial-gallery:not(.editorial-gallery-single)){display:flex;align-items:flex-start;gap:12px;columns:auto;margin-inline:calc(-1 * var(--amb-gutter));padding:0 var(--amb-gutter) 2px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--amb-gutter);scrollbar-width:none;}
   html.amb :is(.home-mosaique,.editorial-gallery)::-webkit-scrollbar{display:none}
   html.amb :is(.home-mosaique,.editorial-gallery:not(.editorial-gallery-single))>.live-photo{flex:0 0 82%;margin:0!important;scroll-snap-align:start}
   /* Filet de progression sous chaque bande (posé par ambiance.js) */
   .amb-strip-progress{position:relative;height:1px;margin:1rem 0 0;background:var(--line);overflow:hidden}
   .amb-strip-progress span{position:absolute;inset:0;background:var(--tone);transform-origin:0 50%;transform:scaleX(var(--strip,.2));transition:transform .25s linear,background-color 1s ease}
-  html.amb .portfolio-opener .live-photo{margin-bottom:0}
-  html.amb .portfolio-chapter{padding-top:var(--amb-space);padding-bottom:var(--amb-space)}
 }
 
-/* Portfolio sur smartphone : une galerie éditoriale verticale, chaque photo à sa place.
-   Formats alternés posés par ambiance.js : a = grande à gauche, b = moyenne à droite,
-   c + d = paire décalée, e = en retrait ; w / wr = paysage en pleine largeur ou à droite.
-   De l'air régulier entre les photos ; aucun effet au défilement. */
-@media (max-width:600px){
-  html.amb .portfolio-masonry{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:2.75rem 1.5rem;columns:auto;margin-top:2rem}
-  html.amb .portfolio-masonry>.live-photo{flex:0 0 auto;width:100%;margin:0}
-  html.amb .portfolio-masonry>.amb-g-a{width:82%}
-  html.amb .portfolio-masonry>.amb-g-b{width:64%;margin-left:auto}
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d){width:calc(50% - .75rem)}
-  html.amb .portfolio-masonry>.amb-g-d{margin-top:2.75rem}
-  html.amb .portfolio-masonry>.amb-g-e{width:74%;margin-left:12%}
-  html.amb .portfolio-masonry>.amb-g-wr{width:88%;margin-left:auto}
-  /* Légendes plus petites dans les paires, pour ne pas couvrir la photo */
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d) .photo-caption{padding:2rem .7rem .6rem}
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d) .artist-name{font-size:1.05rem;line-height:1.15}
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d) .artist-event{font-size:.7rem}
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d) .photo-caption-actions{flex-wrap:wrap;gap:0}
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d) .artist-links{flex-wrap:wrap;max-width:100%}
-  /* « Agrandir » garde son nom accessible (aria-label) ; seule l'icône reste visible ici */
-  html.amb .portfolio-masonry>:is(.amb-g-c,.amb-g-d) .photo-expand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-}
 @media (min-width:601px){.amb-strip-progress{display:none}}
 
 /* Toucher : un appui se voit, mais rien ne reste « survolé » après le doigt */
@@ -419,9 +565,10 @@ html.amb-js .amb-reveal.is-visible{opacity:1;transform:none}
   html.amb :is(.formula-nav,.portfolio-contents)>a:hover:not(:focus-visible):not(:active)::before,html.amb .story-toc li>a:hover:not(:focus-visible):not(:active)::before{transform:scaleX(0)}
   html.amb :is(.formula-nav,.portfolio-contents)>a:hover:not(:focus-visible):not(:active)>span,html.amb .story-toc li>a:hover:not(:focus-visible):not(:active)>span{transform:none}
   html.amb .live-site .live-text-link:hover:not(:focus-visible):not(:active),html.amb :is(.text-link,.quiet-link):hover:not(:focus-visible):not(:active){background-size:0 2px}
-  html.amb .site-header .main-nav a:not([aria-current]):hover:not(:focus-visible):not(:active){background-size:0 1px}
   html.amb .site-header .main-nav a:active{background-color:color-mix(in srgb,var(--tone) 10%,transparent)}
   html.amb :is(.icon-button,.image-nav):hover:not(:focus-visible):not(:active){border-bottom-color:var(--line-strong)}
+  html.amb .live-site #lightbox-details:hover:not(:focus-visible):not(:active){color:var(--text);border-color:var(--line)}
+  html.amb :is(.editorial-faq summary,.cookie-preferences-link):hover:not(:focus-visible):not(:active){color:inherit}
   html.amb :is(.icon-button,.image-nav):active{border-bottom-color:var(--tone)}
 }
 /* Cibles tactiles confortables pour une main */
@@ -520,27 +667,19 @@ html.amb .contact-page .page-cta p{margin:.9rem 0 0;font-weight:300}
    ========================================================= */
 @media (max-width:600px){
   html.amb .live-hero{--hero-col:2.25rem;display:grid;grid-template-columns:var(--amb-gutter) var(--hero-col) minmax(0,1fr) var(--amb-gutter);align-items:start;margin:0;padding-top:1.4rem;background:transparent}
-  html.amb .live-hero-copy{display:contents}
-  html.amb .live-hero-copy>.live-kicker{grid-column:2 / 4;grid-row:1;margin:0 0 1rem}
   html.amb .live-site .live-hero h1{grid-column:2 / 4;grid-row:2;position:relative;z-index:2;margin:0 0 -.5em;font-size:clamp(2.6rem,12.5vw,3.2rem);text-shadow:0 2px 22px rgba(8,9,10,.55)}
   html.amb .live-hero .hero-seo-line{margin-bottom:.9rem;font-size:.62rem;letter-spacing:.12em;line-height:1.7;text-shadow:none}
-  html.amb .live-hero .amb-line--offset{margin-left:var(--hero-col)}
-  html.amb .live-hero-picture{grid-column:3 / -1;grid-row:3;position:relative;overflow:hidden;aspect-ratio:4 / 3;width:auto;min-width:0}
-  html.amb .live-hero-image{width:100%;height:100%;margin:0;object-fit:cover;object-position:var(--hero-focus,6% 50%)}
   /* Filet vertical à gauche de la photo */
   html.amb .live-hero::after{content:"";display:block;grid-column:2;grid-row:3;justify-self:start;width:1px;height:100%;margin:0;background:var(--tone);opacity:.6;pointer-events:none}
-  html.amb .live-hero-intro{grid-column:3 / 4;grid-row:4;max-width:34ch;margin:1.3rem 0 0;font-size:.97rem;font-weight:300;line-height:1.55}
-  html.amb .live-hero-copy>.live-button{grid-column:3 / 4;grid-row:5;justify-self:start;margin-top:1.25rem}
   /* Légende en « folio » de magazine, sous un filet qui se dessine */
   html.amb .live-hero-caption{position:relative;display:grid;gap:.3rem;margin:1.7rem var(--amb-gutter) 0;padding:.95rem 0 0 var(--hero-col,2.25rem);line-height:1.45}
   html.amb .live-hero-caption::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-strong);transform-origin:0 50%}
   html.amb .live-hero-caption span:first-child{font-size:.82rem;font-weight:300;color:var(--text)}
   html.amb .live-hero-caption span:last-child{margin:0;font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   /* Apparition : la photo s'ouvre, le filet se trace, les textes montent l'un après l'autre */
-  @keyframes amb-unveil{from{clip-path:inset(0 0 0 24%)}to{clip-path:inset(0)}}
+  
   @keyframes amb-draw-y{from{transform:scaleY(0)}}
   @keyframes amb-draw-x{from{transform:scaleX(0)}}
-  html.amb .live-hero-picture{animation:amb-unveil 1.3s var(--amb-ease) .12s backwards}
   html.amb .live-hero::after{transform-origin:50% 0;animation:amb-draw-y 1.2s var(--amb-ease) .45s backwards}
   html.amb .live-hero-caption::before{animation:amb-draw-x 1.1s var(--amb-ease) .75s backwards}
   html.amb .live-hero-caption>span{animation:amb-rise .9s var(--amb-ease) .85s backwards}
@@ -555,21 +694,10 @@ html.amb .contact-page .page-cta p{margin:.9rem 0 0;font-weight:300}
    ========================================================= */
 @media (min-width:901px){
   html.amb .live-hero{grid-template-columns:minmax(0,1fr) auto;background:#050505}
-  html.amb .live-hero-picture{position:relative;inset:auto;grid-area:1/2;align-self:stretch;height:100svh;overflow:hidden}
-  html.amb .live-hero-image{position:relative;inset:auto;display:block;width:auto;height:100%;max-width:min(56vw,calc(100svh * .8));object-fit:cover;object-position:50% 30%}
   html.amb .live-hero::after{grid-area:1/2;background:linear-gradient(90deg,#050505,rgba(5,5,5,0) 18%)}
-  html.amb .live-hero-copy{grid-area:1/1;max-width:none}
-  html.amb .live-hero .amb-deco--ring{right:auto;left:38%;top:14%}
-  html.amb .live-hero .amb-deco--line{right:auto;left:30%}
   html.amb .live-hero-caption a{color:inherit}
 }
-@media (min-width:601px) and (max-width:900px){
-  html.amb .live-hero-picture{display:flex;justify-content:center;background:#050505}
-  html.amb .live-hero-image{width:auto;max-width:100%;max-height:82svh}
-}
 @media (max-width:600px){
-  html.amb .live-hero-picture{aspect-ratio:4 / 5}
-  html.amb .live-hero-image{object-position:var(--hero-focus,50% 35%)}
   html.amb .live-hero-caption a{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 }
 /* =========================================================
@@ -618,20 +746,284 @@ html.amb body[data-teinte]::after{
   }
 }
 
-/* Visionneuse : la photo suit le doigt pour passer à la suivante */
-html.amb #lightbox-image{touch-action:pan-y pinch-zoom}
-html.amb #lightbox-image.is-dragging{transition:none}
-html.amb #lightbox-image.is-settling{transition:transform .35s var(--amb-ease),opacity .35s ease}
+/* Visionneuse au doigt (ambiance.js, 10 quater) : toute la zone de la photo répond.
+   Glisser à gauche ou à droite = changer de photo, vers le bas = fermer. Le pincement (zoom) reste permis ;
+   photo agrandie (.is-zoomed) : le navigateur reprend tous les gestes. overflow:clip évite une barre de défilement pendant le geste ;
+   la marge de 3vw (marge intérieure de la visionneuse : 3 à 4 % de la largeur) laisse la photo glisser jusqu'au bord de l'écran. */
+html.amb .lightbox-image-wrap{overflow:clip;overflow-clip-margin:3vw}
+/* Aussi sur chaque enfant : la légende (#lightbox-artist) est une zone de défilement, et sans cela un glissé
+   sur elle repartait au navigateur (geste « page précédente » sur Chrome). */
+html.amb :is(.lightbox-image-wrap,.lightbox-image-wrap *){touch-action:pinch-zoom}
+/* Légende plus haute que sa place (paysage, petite photo) : elle garde le défilement vertical au doigt ;
+   le glissé horizontal reste celui de la visionneuse. .is-scrollable est posé par ambiance.js. */
+html.amb #lightbox :is(#lightbox-artist.is-scrollable,#lightbox-artist.is-scrollable *){touch-action:pan-y pinch-zoom}
+html.amb #lightbox :is(.lightbox-image-wrap.is-zoomed,.lightbox-image-wrap.is-zoomed *){touch-action:auto}
+@media (pointer:coarse){html.amb .lightbox-image-wrap :is(a,img){-webkit-user-drag:none}}
+html.amb .vis-glisse.is-dragging{transition:none}
+html.amb .vis-glisse.is-settling{transition:transform .35s var(--amb-ease),opacity .35s ease}
+html.amb #lightbox:not(:has(.is-dragging)) :is(.lightbox-top,.lightbox-bottom){transition:opacity .25s ease}
 @keyframes amb-photo-in{from{opacity:0;transform:translate3d(calc(var(--from,0) * 40px),0,0)}to{opacity:1;transform:none}}
-html.amb #lightbox-image.is-arriving{animation:amb-photo-in .45s var(--amb-ease) both}
+html.amb .vis-glisse.is-arriving{animation:amb-photo-in .45s var(--amb-ease) both}
+@media (prefers-reduced-motion:reduce){html.amb .vis-glisse.is-settling,html.amb #lightbox :is(.lightbox-top,.lightbox-bottom){transition:none}}
 
 /* =========================================================
    11. Moins d'animations : préférence du système
    ========================================================= */
-@media print{.amb-progress,.amb-index,.amb-deco,.amb-hero-light{display:none!important}html.amb-js .amb-reveal,html.amb .amb-reveal{opacity:1!important;transform:none!important;transition:none!important}}
+@media print{.amb-progress,.amb-index{display:none!important}html.amb-js .amb-reveal,html.amb .amb-reveal{opacity:1!important;transform:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){
   html.amb *,html.amb *::before,html.amb *::after{animation:none!important}
   html.amb-js .amb-reveal{opacity:1;transform:none;transition:none}
-  .amb-deco,.amb-hero-light{display:none}
-  html.amb .live-hero-image{transform:none;filter:none}
+}
+
+/* =========================================================
+   13. Tous les écrans, le doigt d'abord (10/12/2026)
+   Écrans : encoches et coins arrondis (zones sûres), thème sombre natif, contraste élevé de Windows.
+   Téléphone : textes plus calmes, pas de retour à la ligne forcé, barre du pouce en bas,
+   un retour visuel à chaque appui (tactile.js), des transitions douces d'une page à l'autre.
+   ========================================================= */
+html.amb{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;color-scheme:dark;--amb-gutter:max(clamp(20px,6vw,96px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+/* Paragraphes sans mot orphelin, titres équilibrés (navigateurs récents ; ignoré ailleurs) */
+/* Forme longue « text-wrap-style » : le raccourci « text-wrap » remettrait aussi le retour à la ligne et annulerait les white-space:nowrap des pages (bandeau de l'actu) */
+html.amb :is(p,li,dd,blockquote,figcaption){text-wrap-style:pretty}
+html.amb :is(h1,h2,h3,h4){text-wrap-style:balance}
+html.amb main :is(p,li,dd){overflow-wrap:break-word}
+/* Noms composés, adresses et chiffres avec leur unité ne se coupent pas (repères posés par _portfolio/finitions.ps1) */
+gs-insec{white-space:nowrap}
+/* 10/12/2026 : dans une case étroite (crédits, fiche d'un reportage), un nom composé trop long pour sa colonne se coupe
+   à un trait d'union plutôt que de sortir de l'écran (vu à 320 et 390 px). */
+dd gs-insec{white-space:normal}
+/* Un lien au milieu d'une phrase reste dans la phrase (les feuilles des pages en faisaient un bloc : la virgule tombait seule à la ligne) */
+html.amb :is(.editorial-copy>p,.editorial-panel>p,.editorial-faq details>p) a{display:inline;padding-block:.2em}
+/* 10/12/2026 — Liens du texte mis en valeur (demande de l'utilisateur). Charte : sur fond sombre, liens en rouge signal
+   (#FF4D32, contraste 6,04:1 sur nuit) ; sur fond clair, rouge fonctionnel (#C73524) ; dans une série, l'accent de l'artiste
+   (s'il est trop pâle sur son fond, ambiance.js repasse le lien à l'encre du texte, toujours souligné).
+   La classe gs-lien est posée par ambiance.js (10 quinquies) : seulement les liens au milieu d'une phrase. */
+html.amb body a.gs-lien{display:inline;color:var(--gs-lien,#ff4d32);text-decoration-line:underline;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-decoration-thickness:max(1px,.08em);text-underline-offset:.24em;text-decoration-skip-ink:auto;transition:color .25s ease,text-decoration-color .25s ease}
+html.amb body a.gs-lien:focus-visible{text-decoration-color:currentColor;text-decoration-thickness:max(2px,.12em)}
+@media (hover:hover){html.amb body a.gs-lien:hover{text-decoration-color:currentColor;text-decoration-thickness:max(2px,.12em)}}
+html.amb body[class*="serie--"] a.gs-lien{--gs-lien:var(--sc-acc,#ff4d32)}
+html.amb body a.gs-lien--clair{--gs-lien:#c73524}
+html.amb body a.gs-lien.gs-lien--encre{color:var(--sc-ink,var(--text,#f6f2ea));text-decoration-color:currentColor}
+/* Posée par ambiance.js quand le lien tient sur sa ligne : il ne se coupe plus en fin de ligne */
+html.amb body a.gs-lien--entier{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html.amb body a.gs-lien{transition:none}}
+
+/* Téléphone : une échelle de texte plus calme */
+@media (max-width:599px){
+  html.amb body{font-size:1rem;line-height:1.6}
+  html.amb :is(.live-hero-intro,.actu-accroche,.live-heading>p,.selection-finale>p,.editorial-copy>p,.editorial-copy>h2+p,.live-contact p,.reviews-letter-lead,.service-lead,.pricing-lead,.intro-copy,.contact-zone,.cv-accroche,.sc-asym-texte p,.story-emphasis){font-size:1.0625rem;line-height:1.55}
+  /* « body » et les sélecteurs des pages dans :is() : ces règles doivent l'emporter sur celles, plus précises, de chaque page */
+  html.amb body :is(.home-story-copy .story-lead,.story-lead,.sc-lede){font-size:1.1875rem;line-height:1.45}
+  /* Phrases-manifestes en Bebas : grandes, mais jamais plus de 4 à 5 mots par ligne sur un téléphone */
+  html.amb body :is(.story .story-finale,.reviews-closing>p:last-child,.serie--instantanes .inst-fin .sc-lede){font-size:1.875rem;line-height:1.02}
+  html.amb body .kq-citation blockquote p{font-size:1.75rem;line-height:1.06}
+  html.amb .service-metrics dd{font-size:2rem}
+  /* Les retours à la ligne pensés pour un grand écran deviennent de simples espaces (sauf dans les grandes phrases-titres,
+     et dans les adresses des pages légales : courriel, téléphone, rue, ville restent chacun sur leur ligne, 11/12/2026) */
+  html.amb main p:not(.story-finale):not(.kq-citation p):not(.reviews-closing>p):not(.contact-card p) br{display:none}
+}
+
+/* ---------- Barre du pouce ---------- */
+.dock{display:none}
+.dock-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (max-width:899px){
+  html.amb{--dock-h:62px;scroll-padding-bottom:calc(var(--cookie-banner-space,0px) + var(--dock-h) + env(safe-area-inset-bottom,0px) + 16px)}
+  html.amb body{padding-bottom:calc(var(--cookie-banner-space,0px) + var(--dock-h) + env(safe-area-inset-bottom,0px))}
+  html.amb .dock{--signal:#ff4d32;--ambre:#ff9638;position:fixed;left:0;right:0;bottom:0;z-index:250;display:block;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#08090a;border-top:1px solid var(--line-strong);transition:transform .32s var(--amb-ease),visibility 0s linear 0s}
+  html.amb .dock-liste{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:0 auto;padding:0;list-style:none}
+  html.amb .dock-liste li{margin:0}
+  html.amb .dock-lien{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32rem;height:var(--dock-h);padding:0 .2rem;color:rgba(246,242,234,.72);font-family:var(--body);font-weight:600;line-height:1;text-transform:uppercase;text-decoration:none;transition:color .2s}
+  html.amb .dock-lien::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:2px;background:var(--signal);transform:scaleX(0);transition:transform .3s var(--amb-ease)}
+  html.amb .dock-lien[aria-current="page"]{color:#f6f2ea}
+  html.amb .dock-lien[aria-current="page"]::before{transform:none}
+  html.amb .dock-lien:focus-visible{outline:2px solid var(--ambre);outline-offset:-4px}
+  html.amb .dock-nom{display:block;white-space:nowrap}
+  html.amb .dock-ic{display:block;flex:none;width:24px;height:24px;transition:transform .18s var(--amb-ease)}
+  html.amb .dock .mn-ic{overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  html.amb .dock-lien[aria-current="page"] .mn-ic{color:var(--signal)}
+  html.amb .dock-lien:active .dock-ic{transform:scale(.86)}
+  /* La planche de Séries, en petit, avec le point de la nouvelle série */
+  html.amb .dock-planche{position:relative}
+  html.amb .dock-planche i{position:absolute;left:1px;top:2px;width:15px;height:12px;border:1.5px solid currentColor;border-radius:2px;background:#08090a;transform-origin:50% 130%;transition:transform .45s var(--amb-ease)}
+  html.amb .dock-planche i:nth-child(1){border-color:rgba(246,242,234,.5)}
+  html.amb .dock-planche i:nth-child(2){left:4px;top:5px;border-color:rgba(246,242,234,.75)}
+  html.amb .dock-planche i:nth-child(3){left:7px;top:8px;border-color:var(--signal)}
+  html.amb .dock-neuf{position:absolute;top:9px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--ambre);box-shadow:0 0 0 2px #08090a}
+  /* Les pièces qui bougent, comme dans le menu */
+  html.amb .dock .mn-feuille{fill:#08090a;transform-box:view-box;transform-origin:10px 10px}
+  html.amb .dock .mn-perfo{stroke-width:1.5}
+  html.amb .dock .mn-talon{transform-box:view-box;transform-origin:12.5px 15px}
+  html.amb .dock .mn-etoile{fill:currentColor;stroke:none}
+  html.amb .dock .mn-point{fill:currentColor;stroke:none;opacity:.35}
+  html.amb .dock .mn-flamme{transform-box:view-box;transform-origin:10px 8.8px;transform:scale(.72)}
+  html.amb .dock .mn-eclat{opacity:0;stroke:var(--ambre)}
+  /* La page où l'on est garde son geste */
+  html.amb .dock-lien--series[aria-current="page"] .dock-planche i:nth-child(3){border-color:var(--signal);background:var(--signal)}
+  html.amb .dock-lien--histoire[aria-current="page"] .mn-feuille{transform:scaleX(-1);stroke:var(--ambre)}
+  html.amb .dock-lien--tarifs[aria-current="page"] .mn-talon{transform:translate(1.3px,.5px) rotate(16deg)}
+  html.amb .dock-lien--tarifs[aria-current="page"] .mn-etoile{fill:var(--ambre)}
+  html.amb .dock-lien--contact[aria-current="page"] .mn-point{opacity:1;fill:var(--ambre)}
+  html.amb .dock-lien--soutiens[aria-current="page"] .mn-flamme{transform:none;fill:var(--ambre);stroke:var(--ambre)}
+  html.amb .dock-lien--soutiens[aria-current="page"] .mn-eclat{opacity:1}
+  /* Rangée quand on descend (tactile.js), et quand une fenêtre, le bandeau cookies ou le menu ouvert prend la place */
+  html.amb .dock.dock--range{transform:translateY(calc(100% + 2px))}
+  /* Menu, visionneuse ou bannière ouverts : la barre glisse hors de l'écran, puis sort aussi de l'ordre du clavier (visibility, après le glissé) */
+  html.amb body:has(#cookie-banner:not([hidden]),dialog[open],.nav-toggle[aria-expanded="true"]) .dock{transform:translateY(calc(100% + 2px));pointer-events:none;visibility:hidden;transition:transform .32s var(--amb-ease),visibility 0s linear .32s}
+}
+/* Téléphone à l'horizontale : barre plus basse, sans libellés */
+@media (max-width:899px) and (max-height:500px){
+  html.amb{--dock-h:48px}
+  html.amb .dock-nom{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* Au doigt, chaque destination fait son geste une fois (classe posée par tactile.js) */
+@media (prefers-reduced-motion:no-preference){
+  html.amb .dk-geste.dock-lien--series .dock-planche i:nth-child(1){animation:dk-eventail-1 .9s var(--amb-ease)}
+  html.amb .dk-geste.dock-lien--series .dock-planche i:nth-child(3){animation:dk-eventail-3 .9s var(--amb-ease)}
+  html.amb .dk-geste:is(.dock-lien--histoire,.mn-page--histoire) .mn-feuille{animation:mn-feuille .9s var(--amb-ease)}
+  html.amb .dk-geste:is(.dock-lien--tarifs,.mn-page--tarifs) .mn-talon{animation:mn-talon .8s var(--amb-ease)}
+  html.amb .dk-geste:is(.dock-lien--contact,.mn-page--contact) .mn-point{animation:mn-point .8s ease}
+  html.amb .dk-geste:is(.dock-lien--contact,.mn-page--contact) .mn-point:nth-of-type(2){animation-delay:.1s}
+  html.amb .dk-geste:is(.dock-lien--contact,.mn-page--contact) .mn-point:nth-of-type(3){animation-delay:.2s}
+  html.amb .dk-geste:is(.dock-lien--soutiens,.mn-page--soutiens) .mn-flamme{animation:mn-flamme .9s var(--amb-ease)}
+  html.amb .dk-geste:is(.dock-lien--soutiens,.mn-page--soutiens) .mn-eclat{animation:mn-eclat .9s ease}
+}
+@keyframes dk-eventail-1{45%{transform:translate(-2px,4px) rotate(-22deg)}}
+@keyframes dk-eventail-3{45%{transform:translate(2px,-5px) rotate(14deg)}}
+
+/* ---------- Retour visuel au doigt (tactile.js) ---------- */
+/* L'onde : un cercle qui s'ouvre sous le doigt, une seule fois, au-dessus de tout, sans jamais bloquer un appui */
+.tt-onde{position:fixed;z-index:2147483000;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--amb-tone,var(--tone,#f6f2ea)) 70%,#f6f2ea);pointer-events:none;opacity:0}
+/* Bouton « Retour » quand le site est ouvert depuis l'écran d'accueil (pas de barre du navigateur) */
+.tt-retour{display:none}
+@media (display-mode:standalone){
+  html.amb .tt-retour{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:0 .2rem 0 -.6rem;padding:0;border:0;background:none;color:var(--text);cursor:pointer}
+  html.amb .tt-retour svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  html.amb .tt-retour:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+  html.amb .site-header,html.amb .site-header.nav-enhanced{padding-top:calc(.8rem + env(safe-area-inset-top,0px))}
+}
+@media (display-mode:standalone) and (max-width:1199px){
+  html.amb .site-header.nav-enhanced:has(.tt-retour){grid-template-columns:auto minmax(0,1fr) auto}
+}
+
+/* ---------- D'une page à l'autre : un fondu enchaîné, l'en-tête et la barre du pouce restent en place ----------
+   10/12/2026 : l'ancienne page disparaissait en 0,2 s pendant que la nouvelle montait en 0,32 s ; les deux images,
+   à moitié transparentes en même temps, laissaient voir le fond (un creux puis un sursaut) et l'en-tête se dédoublait.
+   Désormais l'ancienne page reste pleine dessous et la nouvelle se pose dessus en 0,45 s : un seul mouvement, régulier. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:none;opacity:1;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:vt-entree .45s cubic-bezier(.25,.1,.25,1) both;mix-blend-mode:normal}
+  html.amb .dock{view-transition-name:dock}
+  html.amb .site-header{view-transition-name:entete}
+}
+@keyframes vt-entree{from{opacity:0}}
+
+/* ---------- Contraste élevé (Windows) : les repères restent visibles ---------- */
+@media (forced-colors:active){
+  html.amb .dock{border-top:1px solid CanvasText}
+  html.amb .dock-lien[aria-current="page"]{text-decoration:underline}
+  html.amb .site-header .mn-series-lien,html.amb .site-header .mn-nouveau{border-color:CanvasText}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.amb .dock,html.amb .dock-lien::before,html.amb .dock-ic,html.amb .dock-planche i{transition:none}
+}
+
+/* =========================================================
+   Contrôle d'affichage du 10/12/2026
+   - Plancher de lisibilité de 11 px pour les petites étiquettes (certaines descendaient à 9,6 px).
+   - Zone de toucher d'au moins 24 px de haut pour les liens isolés trop fins (fil d'Ariane, sommaires des pages
+     légales, « Les autres séries », sources, crédits photo). Rien ne bouge à l'écran : la marge négative
+     compense le rembourrage ; seule la zone que le doigt peut toucher grandit.
+   ========================================================= */
+html.amb :is(.kq-neuf,.kq-som-neuf,.kq-som-date,.kq-num,.sc-vue,.cv-couv-n,.mn-nouveau){font-size:.6875rem}
+@media (max-width:600px){
+  html.amb .live-hero .hero-seo-line,html.amb .live-hero-caption span:last-child{font-size:.6875rem}
+}
+@media (max-width:899px){
+  html.amb .dock-lien{font-size:.6875rem;letter-spacing:.06em}
+}
+@media (pointer:coarse){
+  html.amb :is(.serie-fil a,.document-actions a,.sources li>a,.identity dd>a,.contact-card a,.live-hero-caption a,.contact-photo figcaption a){padding-block:6px;margin-block:-6px}
+  html.amb .legal-nav a{padding-block:6px;margin-block:-6px calc(1rem - 6px)}
+  html.amb .serie-voir-reportages li>a{padding-block:3px;margin-block:-3px}
+}
+
+/* Visionneuse en paysage sur téléphone (10/12/2026) : les deux barres prenaient la moitié des 390 px de haut et la
+   photo n'en gardait que 195. Compteur, « Fermer », « Précédente » et « Suivante » passent dans deux colonnes de côté,
+   le titre et le crédit tiennent sur une ligne : la photo double presque de hauteur. */
+@media (orientation:landscape) and (max-height:500px){
+  html.amb #lightbox{padding:.4rem max(2%,env(safe-area-inset-right)) .35rem max(2%,env(safe-area-inset-left))}
+  html.amb #lightbox .lightbox-top{position:absolute;z-index:4;top:.4rem;left:max(2%,env(safe-area-inset-left));right:max(2%,env(safe-area-inset-right));display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;row-gap:.35rem;pointer-events:none}
+  html.amb #lightbox .lightbox-top>*{pointer-events:auto}
+  html.amb #lightbox #image-counter{grid-column:1;grid-row:1;margin:.65rem 0 0}
+  html.amb #lightbox #close-lightbox{grid-column:2;grid-row:1}
+  html.amb #lightbox #lightbox-details{grid-column:2;grid-row:2;justify-self:end;margin:0}
+  html.amb #lightbox .lightbox-image-wrap{padding:0 7.5rem}
+  html.amb #lightbox .lightbox-image-wrap img{max-height:calc(100dvh - 3.6rem)}
+  html.amb #lightbox .lightbox-bottom{display:block;padding:.15rem 7.5rem 0}
+  html.amb #lightbox .lightbox-bottom>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.8rem;width:auto}
+  html.amb #lightbox .lightbox-bottom p{margin:0}
+  html.amb #lightbox .image-nav{position:absolute;z-index:4;top:50%;translate:0 -50%;min-width:0;width:6.5rem}
+  html.amb #lightbox #previous{left:max(2%,env(safe-area-inset-left))}
+  html.amb #lightbox #next{right:max(2%,env(safe-area-inset-right))}
+}
+
+/* 10/12/2026 : au premier appui sur Tab, « Aller au contenu » apparaissait SOUS l'en-tête (z-index 20) :
+   le logo le recouvrait en partie. Il passe au-dessus de tout (barre du pouce 250, barre de lecture 300). */
+html .skip:focus{z-index:400}
+
+/* 10/12/2026 : avec le texte agrandi (125 %), sur un téléphone de 320 à 360 px, « CONTACT » et « SOUTIENS » se collaient
+   et « SOUTIENS » dépassait de 4 px le bord droit de la barre du pouce. La taille des libellés est plafonnée
+   par la largeur de l'écran (sans effet à 100 % : 11 px restent 11 px dès 306 px de large) ; sous 360 px, pas d'espacement de lettres. */
+@media (max-width:899px){
+  html.amb .dock-lien{font-size:min(.6875rem,3.6vw)}
+}
+@media (max-width:359px){
+  html.amb .dock-lien{letter-spacing:0}
+  /* Sous 360 px, le bouton « Menu » laisse moins de 180 px au logo : même largeur avec ou sans menu.js (pas de saut).
+     175 px : le logo (48,2 px de haut) reste plus haut que le bouton (48 px), donc à la même hauteur dans les deux cas. */
+  html.amb .site-header .brand{width:min(175px,100%)}
+}
+
+/* Menu homogène (10/12/2026, demande de l'utilisateur : « trop de détails et d'informations » sur le bouton Séries).
+   « Séries » suit maintenant le même modèle que les autres liens : une icône et un nom, soulignés au survol.
+   Plus de cadre, d'étiquette « Nouveau » ni de flèche ; la nouveauté devient un point ambre, lu « nouvelle série ». */
+html.amb .site-header .mn-series-lien{gap:.5rem;padding:0;border:0;overflow:visible;isolation:auto}
+html.amb .site-header .mn-series-lien::after{content:none}
+html.amb .site-header .mn-series-lien:is(:hover,:focus-visible){color:inherit}
+html.amb .site-header .mn-series-lien .mn-planche i:nth-child(n){border-color:currentColor;background:transparent}
+html.amb .site-header .mn-series-lien[aria-current="page"] .mn-planche i:nth-child(n){border-color:var(--mn-signal)}
+html.amb .site-header .mn-series-lien:is(:hover,:focus-visible) .mn-planche i:nth-child(n){border-color:currentColor}
+html.amb .site-header .mn-series-lien .mn-nouveau,html.amb .site-header .mn-series-lien:is(:hover,:focus-visible) .mn-nouveau{display:block;flex:none;align-self:flex-start;width:7px;height:7px;margin:.45rem 0 0 -.2rem;padding:0;border:0;border-radius:50%;background:var(--mn-ambre)}
+html.amb .site-header .mn-series-lien .mn-nouveau::before{content:none}
+@media (max-width:1199px){
+  html.amb .site-header.nav-enhanced .mn-series-lien{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.85rem;width:100%;min-height:72px;padding:.85rem .95rem;border:1px solid var(--line)}
+  html.amb .site-header.nav-enhanced .mn-series-lien .mn-planche{transform:scale(1.35);margin:0 .2rem}
+  html.amb .site-header.nav-enhanced .mn-series-lien .mn-nouveau{align-self:center;margin:0}
+}
+@media (forced-colors:active){
+  html.amb .site-header .mn-series-lien .mn-nouveau{background:CanvasText}
+}
+
+/* ---------- Légendes des photos : les icônes de l'artiste restent sur une ligne (10/12/2026) ----------
+   Une carte étroite envoyait la dernière icône (souvent Spotify) seule sur une deuxième ligne.
+   Le bloc mesure sa propre largeur : s'il manque de place, « Agrandir » ne garde que son icône (son nom reste lu par les
+   lecteurs d'écran), puis les zones de toucher se resserrent un peu (jamais sous 32 px, au-dessus du minimum de 24 px). */
+html.amb .photo-caption-actions{flex-wrap:nowrap;container-type:inline-size}
+html.amb .photo-caption .artist-links{flex-wrap:nowrap;min-width:0}
+@container (max-width:19rem){
+  html.amb .photo-caption .photo-expand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@container (max-width:15rem){
+  html.amb .photo-caption :is(.artist-link,.photo-expand){min-width:40px}
+}
+@container (max-width:13.5rem){
+  html.amb .photo-caption :is(.artist-link,.photo-expand){min-width:36px;min-height:40px}
+}
+/* Carte très étroite : la photo elle-même ouvre la visionneuse (lien « Voir en grand », au doigt comme au clavier) ;
+   le bouton « Agrandir » de la légende, en double, s'efface pour laisser les icônes sur une ligne. */
+@container (max-width:11.5rem){
+  html.amb .photo-caption .photo-expand{display:none}
+  html.amb .photo-caption .artist-link{min-width:32px}
 }
